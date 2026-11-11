@@ -1,0 +1,5 @@
+[
+  dependencies,
+  :subproject1:dependencies,
+  :subproject2:dependencies
+]

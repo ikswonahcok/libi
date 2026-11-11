@@ -1,0 +1,7 @@
+[
+  org.springframework.boot:spring-boot-amqp,
+  org.springframework.boot:spring-boot-autoconfigure-classic-modules,
+  org.springframework.boot:spring-boot-deployment-system-tests,
+  org.springframework.boot:spring-boot-starter-amqp,
+  org.springframework.boot:spring-boot-starter-hazelcast-test
+]

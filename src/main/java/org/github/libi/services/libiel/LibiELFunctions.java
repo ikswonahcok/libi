@@ -1,34 +1,23 @@
 /*
- * Copyright (c) 2022. Bartłomiej Kochanowski
+ * Copyright (c) 2022-2026. Bartłomiej Kochanowski
  * Use of this file is governed by the BSD 3-clause license that
  * can be found in the LICENSE.txt file in the project root.
- *
  */
 
 package org.github.libi.services.libiel;
+
+import org.github.libi.services.dgraph.Artifact;
+import org.jgrapht.graph.AsSubgraph;
+import org.springframework.stereotype.Component;
 
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.Optional;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
-import org.github.libi.services.dgraph.Artifact;
-import org.github.libi.services.dgraph.Dependency;
-import org.jgrapht.graph.AsSubgraph;
-import org.springframework.context.annotation.Lazy;
 
-@Lazy(false)
-@LibiELComponent
-public class LibiELFunctions {
-
-  @LibiELFunction("display artifacts count")
-  public VerticeSet count(LibiELVisitorCtx ctx, String name, VerticeSet vs) {
-    System.out.println(
-        "Artifacts count for " + name
-            + " is " + vs.getArtifacts()
-            .size());
-    return vs;
-  }
+@Component
+public class LibiELFunctions implements LibiELComponent {
 
   @LibiELFunction("find dependency graf roots (Artifact with no incoming dependencies)")
   public VerticeSet roots(LibiELVisitorCtx ctx) {

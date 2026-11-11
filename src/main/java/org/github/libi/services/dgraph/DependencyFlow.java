@@ -1,20 +1,20 @@
 /*
- * Copyright (c) 2022. Bartłomiej Kochanowski
+ * Copyright (c) 2022-2026. Bartłomiej Kochanowski
  * Use of this file is governed by the BSD 3-clause license that
  * can be found in the LICENSE.txt file in the project root.
- *
  */
 
 package org.github.libi.services.dgraph;
+
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import lombok.Setter;
+import org.jgrapht.Graph;
 
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.function.Predicate;
-import lombok.Getter;
-import lombok.RequiredArgsConstructor;
-import lombok.Setter;
-import org.jgrapht.Graph;
 
 @Getter
 @Setter
@@ -28,8 +28,7 @@ public class DependencyFlow {
 
   public Set<Artifact> flowOutgoing(Collection<Artifact> artifacts, Predicate<Artifact> stopCondition) {
     Set<Artifact> visited = new HashSet<>();
-    Set<Artifact> toCheck = new HashSet<>();
-    toCheck.addAll(artifacts);
+    Set<Artifact> toCheck = new HashSet<>(artifacts);
     while (!toCheck.isEmpty()) {
       var current = toCheck.iterator().next();
       toCheck.remove(current);
@@ -45,8 +44,7 @@ public class DependencyFlow {
 
   public Set<Artifact> directOutgoing(Collection<Artifact> artifacts, Predicate<Artifact> stopCondition) {
     Set<Artifact> visited = new HashSet<>();
-    Set<Artifact> toCheck = new HashSet<>();
-    toCheck.addAll(artifacts);
+    Set<Artifact> toCheck = new HashSet<>(artifacts);
     while (!toCheck.isEmpty()) {
       var current = toCheck.iterator().next();
       toCheck.remove(current);
@@ -62,8 +60,7 @@ public class DependencyFlow {
 
   public Set<Artifact> flowIncoming(Collection<Artifact> artifacts, Predicate<Artifact> stopCondition) {
     Set<Artifact> visited = new HashSet<>();
-    Set<Artifact> toCheck = new HashSet<>();
-    toCheck.addAll(artifacts);
+    Set<Artifact> toCheck = new HashSet<>(artifacts);
     while (!toCheck.isEmpty()) {
       var current = toCheck.iterator().next();
       toCheck.remove(current);
@@ -79,8 +76,7 @@ public class DependencyFlow {
 
   public Set<Artifact> directIncoming(Collection<Artifact> artifacts, Predicate<Artifact> stopCondition) {
     Set<Artifact> visited = new HashSet<>();
-    Set<Artifact> toCheck = new HashSet<>();
-    toCheck.addAll(artifacts);
+    Set<Artifact> toCheck = new HashSet<>(artifacts);
     while (!toCheck.isEmpty()) {
       var current = toCheck.iterator().next();
       toCheck.remove(current);

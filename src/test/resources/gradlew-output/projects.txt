@@ -1,0 +1,87 @@
+> Task :projects
+
+Projects:
+
+------------------------------------------------------------
+Root project 'spring-boot-build'
+------------------------------------------------------------
+
+Location: /home/bartek/src/opensource/spring-boot
+Description: Spring Boot Build
+
+Project hierarchy:
+
+Root project 'spring-boot-build'
++--- Project ':build-plugin'
+|    +--- Project ':build-plugin:spring-boot-antlib' - Spring Boot Antlib
+|    +--- Project ':build-plugin:spring-boot-gradle-plugin' - Spring Boot Gradle Plugins
+|    \--- Project ':build-plugin:spring-boot-maven-plugin' - Spring Boot Maven Plugin
++--- Project ':buildpack'
+|    \--- Project ':buildpack:spring-boot-buildpack-platform' - Spring Boot Buildpack Platform
++--- Project ':cli'
+|    \--- Project ':cli:spring-boot-cli' - Spring Boot CLI
++--- Project ':configuration-metadata'
+|    +--- Project ':configuration-metadata:spring-boot-configuration-metadata' - Spring Boot Configuration Metadata
+|    +--- Project ':configuration-metadata:spring-boot-configuration-metadata-changelog-generator' - Spring Boot Configuration Metadata Changelog Generator
+|    \--- Project ':configuration-metadata:spring-boot-configuration-processor' - Spring Boot Configuration Annotation Processor
++--- Project ':core'
+|    +--- Project ':core:spring-boot' - Spring Boot
+|    +--- Project ':core:spring-boot-autoconfigure' - Spring Boot AutoConfigure
+|    +--- Project ':core:spring-boot-autoconfigure-processor' - Spring Boot AutoConfigure Annotation Processor
+|    +--- Project ':core:spring-boot-docker-compose' - Spring Boot Docker Compose
+|    +--- Project ':core:spring-boot-properties-migrator' - Spring Boot Properties Migrator
+|    +--- Project ':core:spring-boot-test' - Spring Boot Test
+|    +--- Project ':core:spring-boot-test-autoconfigure' - Spring Boot Test AutoConfigure
+|    \--- Project ':core:spring-boot-testcontainers' - Spring Boot Testcontainers Support
++--- Project ':documentation'
+|    +--- Project ':documentation:spring-boot-actuator-docs' - Spring Boot Actuator Docs
+|    \--- Project ':documentation:spring-boot-docs' - Spring Boot Docs
++--- Project ':integration-test'
+|    +--- Project ':integration-test:spring-boot-actuator-integration-tests' - Spring Boot Actuator Integration Tests
+|    +--- Project ':integration-test:spring-boot-configuration-processor-integration-tests' - Spring Boot Configuration Processor Integration Tests
+|    +--- Project ':integration-test:spring-boot-integration-tests' - Spring Boot Integration Tests
+|    +--- Project ':integration-test:spring-boot-loader-integration-tests' - Spring Boot Loader Integration Tests
+|    +--- Project ':integration-test:spring-boot-server-integration-tests' - Spring Boot Server Integration Tests
+|    +--- Project ':integration-test:spring-boot-sni-integration-tests' - Spring Boot SNI Integration Tests
+|    \--- Project ':integration-test:spring-boot-test-integration-tests' - Spring Boot Test Integration Tests
++--- Project ':loader'
+|    +--- Project ':loader:spring-boot-jarmode-tools' - Spring Boot Jarmode Tools
+|    +--- Project ':loader:spring-boot-loader' - Spring Boot Loader
+|    \--- Project ':loader:spring-boot-loader-tools' - Spring Boot Loader Tools
++--- Project ':module'
+|    +--- Project ':module:spring-boot-activemq' - Spring Boot ActiveMQ
+|    +--- Project ':module:spring-boot-actuator' - Spring Boot Actuator
+|    +--- Project ':module:spring-boot-actuator-autoconfigure' - Spring Boot Actuator AutoConfigure
+|    +--- Project ':module:spring-boot-amqp' - Spring Boot support for AMQP 1.0
+|    +--- Project ':starter:spring-boot-starter-zipkin' - Starter for using Zipkin
+|    \--- Project ':starter:spring-boot-starter-zipkin-test' - Starter for testing Zipkin
+\--- Project ':test-support'
+     +--- Project ':test-support:spring-boot-docker-test-support' - Spring Boot Docker Testing Support
+     \--- Project ':test-support:spring-boot-test-support' - Spring Boot Testing Support
+
+Project locations:
+
+project ':build-plugin' - /build-plugin
+project ':build-plugin:spring-boot-antlib' - /build-plugin/spring-boot-antlib
+project ':build-plugin:spring-boot-gradle-plugin' - /build-plugin/spring-boot-gradle-plugin
+project ':build-plugin:spring-boot-maven-plugin' - /build-plugin/spring-boot-maven-plugin
+project ':buildpack' - /buildpack
+
+Included builds:
+
+\--- Included build ':plugins'
+
+To see a list of the tasks of a project, run gradlew <project-path>:tasks
+For example, try running gradlew :build-plugin:tasks
+
+[Incubating] Problems report is available at: file:///home/bartek/src/opensource/spring-boot/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.8.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 16s
+18 actionable tasks: 1 executed, 17 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.1/userguide/configuration_cache_enabling.html

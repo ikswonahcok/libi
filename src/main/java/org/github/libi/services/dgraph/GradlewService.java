@@ -1,87 +1,89 @@
 /*
- * Copyright (c) 2022. Bartłomiej Kochanowski
+ * Copyright (c) 2022-2026. Bartłomiej Kochanowski
  * Use of this file is governed by the BSD 3-clause license that
  * can be found in the LICENSE.txt file in the project root.
- *
  */
 
 package org.github.libi.services.dgraph;
 
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.util.Collections;
-import java.util.Map;
-import java.util.function.Consumer;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
+import lombok.Getter;
 import lombok.RequiredArgsConstructor;
-import org.github.libi.services.extapp.ExtAppConfigProperties;
-import org.springframework.beans.factory.annotation.Value;
+import lombok.Setter;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
+import java.io.File;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+import java.util.stream.Gatherer;
+import java.util.stream.Stream;
+
+import static org.github.libi.services.dgraph.GradleCommandsUtil.gradleCommandsForAllProjects;
+
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class GradlewService {
 
-  private final ExtAppConfigProperties extAppConfigProperties;
+  private final ProcessService processService;
 
-  public void processCommandOutput(File dir, Consumer<Stream<String>> consumer,
-      String... command) {
-    ProcessBuilder processBuilder = new ProcessBuilder(command).directory(dir);
-    Process process;
-    try {
-      process = processBuilder.start();
-      try (var bis = new BufferedReader(new InputStreamReader(process.getInputStream()))) {
-        consumer.accept(bis.lines());
-      }
-    } catch (IOException e) {
-      e.printStackTrace();
+  public Stream<String> getGradlewProjectsOutput(File dir) {
+    return processService.runGradleCommands(List.of("projects"), dir);
+  }
+
+  public Stream<String> getGradlewDependenciesOutput(List<Project> projects) {
+    return processService.runGradleCommands(gradleCommandsForAllProjects(projects, "dependencies"),
+        projects.getFirst().getDir());
+  }
+
+  public Map<String, Map<String, String>> getProperties(List<Project> projects) {
+    if (projects.isEmpty()) {
+      return Collections.emptyMap();
+    }
+
+    try (var lines = processService.runGradleCommands(gradleCommandsForAllProjects(projects, "properties"),
+        projects.getFirst().getDir())) {
+      return lines.gather(Gatherer.<String, State, State>ofSequential(State::new, (state, l, d) -> {
+            GradleOutputUtil.getProjectNameFromStartProjectSection(l).ifPresentOrElse(
+                projectName -> {
+                  if (state.getProjectName() != null) {
+                    log.info("Processing properties for project {}", state.getProjectName());
+                    d.push(state.clone());
+                  }
+                  state.changeProject(projectName);
+                }, () -> GradleOutputUtil.getProperty(l)
+                    .ifPresent(p -> state.getProperties().put(p.getKey(), p.getValue()))
+            );
+            return true;
+          }, (state, d) -> d.push(state.clone())))
+          .filter(s -> containsMatchingProject(projects, s))
+          .collect(Collectors.toMap(State::getProjectName, State::getProperties));
     }
   }
 
-  public void processGradlewProjectsOutput(File dir, Consumer<Stream<String>> consumer) {
-    processCommandOutput(dir, consumer, getGradlewCmd(), "projects");
+  private boolean containsMatchingProject(List<Project> projects, State state) {
+    return projects.stream().anyMatch(pr -> pr.getName().equals(state.getProjectName()));
   }
 
-  public void processGradlewRootDependencies(File dir, Consumer<Stream<String>> consumer) {
-    processCommandOutput(dir, consumer, getGradlewCmd(), "dependencies");
-  }
+  @Getter
+  @Setter
+  private static class State {
+    String projectName;
+    Map<String, String> properties = new LinkedHashMap<>();
 
-  public void processGradlewDependencies(Project project, Consumer<Stream<String>> consumer) {
-    if (project.isRoot()) {
-      processGradlewRootDependencies(project.getDir(), consumer);
-    } else {
-      processCommandOutput(project.getDir(), consumer, getGradlewCmd(), project.getName() + ":dependencies");
+    void changeProject(String projectName) {
+      setProjectName(projectName);
+      properties = new LinkedHashMap<>();
     }
-  }
 
-  public Map<String, String> getProperties(Project project) {
-    ProcessBuilder processBuilder;
-    if (project.isRoot()) {
-      processBuilder = new ProcessBuilder(getGradlewCmd(), "properties").directory(
-          project.getDir());
-    } else {
-      processBuilder = new ProcessBuilder(getGradlewCmd(), project.getName() + ":properties").directory(
-          project.getDir());
+    public State clone() {
+      var cloned = new State();
+      cloned.setProjectName(projectName);
+      cloned.setProperties(new LinkedHashMap<>(properties));
+      return cloned;
     }
-    Process process;
-    try {
-      process = processBuilder.start();
-      try (var bis = new BufferedReader(new InputStreamReader(process.getInputStream()))) {
-        return bis.lines()
-            .map(l -> l.split(": ", 2))
-            .filter(t -> t.length == 2)
-            .collect(Collectors.toMap(t -> t[0], t -> t[1], (o1, o2) -> o2));
-      }
-    } catch (IOException e) {
-      e.printStackTrace();
-    }
-    return Collections.emptyMap();
-  }
-
-  protected String getGradlewCmd() {
-    return extAppConfigProperties.getGradlew();
   }
 }

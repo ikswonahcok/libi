@@ -1,16 +1,11 @@
 /*
- * Copyright (c) 2022. Bartłomiej Kochanowski
+ * Copyright (c) 2022-2026. Bartłomiej Kochanowski
  * Use of this file is governed by the BSD 3-clause license that
  * can be found in the LICENSE.txt file in the project root.
- *
  */
 
 package org.github.libi.services.libiel;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.stream.Collectors;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -18,27 +13,13 @@ import org.antlr.v4.runtime.ParserRuleContext;
 import org.antlr.v4.runtime.tree.TerminalNode;
 import org.github.libi.libiel.LibiELBaseVisitor;
 import org.github.libi.libiel.LibiELParser;
-import org.github.libi.libiel.LibiELParser.ExpressionContext;
-import org.github.libi.libiel.LibiELParser.VsAllContext;
-import org.github.libi.libiel.LibiELParser.VsAtomContext;
-import org.github.libi.libiel.LibiELParser.VsCurrentContext;
-import org.github.libi.libiel.LibiELParser.VsFilterContext;
-import org.github.libi.libiel.LibiELParser.VsFlowContext;
-import org.github.libi.libiel.LibiELParser.VsFunctionContext;
-import org.github.libi.libiel.LibiELParser.VsGIdContext;
-import org.github.libi.libiel.LibiELParser.VsGReContext;
-import org.github.libi.libiel.LibiELParser.VsIdContext;
-import org.github.libi.libiel.LibiELParser.VsIntersectContext;
-import org.github.libi.libiel.LibiELParser.VsNotContext;
-import org.github.libi.libiel.LibiELParser.VsReContext;
-import org.github.libi.libiel.LibiELParser.VsSelectorContext;
-import org.github.libi.libiel.LibiELParser.VsSumContext;
-import org.github.libi.libiel.LibiELParser.VsUnaryFlowContext;
-import org.github.libi.services.libiel.functions.ArgumentType;
-import org.github.libi.services.libiel.functions.FunctionArgument;
-import org.github.libi.services.libiel.functions.FunctionArgumentString;
-import org.github.libi.services.libiel.functions.FunctionArgumentVS;
-import org.github.libi.services.libiel.functions.VSFunctionSignature;
+import org.github.libi.libiel.LibiELParser.*;
+import org.github.libi.services.libiel.functions.*;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.stream.Collectors;
 
 @RequiredArgsConstructor
 public class LibiELVSVisitor extends LibiELBaseVisitor<VerticeSet> {
@@ -53,11 +34,11 @@ public class LibiELVSVisitor extends LibiELBaseVisitor<VerticeSet> {
   @Override
   public VerticeSet visitVsFilter(VsFilterContext ctx) {
     var chCtxList = ctx.vsAll();
-    if (chCtxList.size() == 0) {
+    if (chCtxList.isEmpty()) {
       return visitorCtx.getVerticeSet();
     }
     if (chCtxList.size() == 1) {
-      return visitVsAll(chCtxList.get(0));
+      return visitVsAll(chCtxList.getFirst());
     }
     var fGraph = visitorCtx.getGraph();
     for (var chCtx : chCtxList) {
@@ -99,32 +80,25 @@ public class LibiELVSVisitor extends LibiELBaseVisitor<VerticeSet> {
     for (SymbolContextPair<VsNotContext> pair : this.<VsNotContext>getSymbolContextPairs(ctx,
         1)) {
       var vertices2 = visitVsNot(pair.getSubtree());
-      switch (pair.getSymbol()) {
-        case LibiELParser.RArrow:
-          vertices = VerticeSetOps.intersect(
-              VerticeSetOps.add(vertices, vertices2),
-              VerticeSetOps.intersect(
-                  VerticeSetOps.directOut(visitorCtx.getGraph(), vertices),
-                  VerticeSetOps.directIn(visitorCtx.getGraph(), vertices2)));
-          break;
-        case LibiELParser.LArrow:
-          vertices = VerticeSetOps.intersect(
-              VerticeSetOps.add(vertices, vertices2),
-              VerticeSetOps.intersect(
-                  VerticeSetOps.directIn(visitorCtx.getGraph(), vertices),
-                  VerticeSetOps.directOut(visitorCtx.getGraph(), vertices2)));
-          break;
-        case LibiELParser.RLongArrow:
-          vertices = VerticeSetOps.intersect(
-              VerticeSetOps.flowOut(visitorCtx.getGraph(), vertices),
-              VerticeSetOps.flowIn(visitorCtx.getGraph(), vertices2));
-          break;
-        case LibiELParser.LLongArrow:
-          vertices = VerticeSetOps.intersect(
-              VerticeSetOps.flowIn(visitorCtx.getGraph(), vertices),
-              VerticeSetOps.flowOut(visitorCtx.getGraph(), vertices2));
-          break;
-      }
+      vertices = switch (pair.getSymbol()) {
+        case LibiELParser.RArrow -> VerticeSetOps.intersect(
+            VerticeSetOps.add(vertices, vertices2),
+            VerticeSetOps.intersect(
+                VerticeSetOps.directOut(visitorCtx.getGraph(), vertices),
+                VerticeSetOps.directIn(visitorCtx.getGraph(), vertices2)));
+        case LibiELParser.LArrow -> VerticeSetOps.intersect(
+            VerticeSetOps.add(vertices, vertices2),
+            VerticeSetOps.intersect(
+                VerticeSetOps.directIn(visitorCtx.getGraph(), vertices),
+                VerticeSetOps.directOut(visitorCtx.getGraph(), vertices2)));
+        case LibiELParser.RLongArrow -> VerticeSetOps.intersect(
+            VerticeSetOps.flowOut(visitorCtx.getGraph(), vertices),
+            VerticeSetOps.flowIn(visitorCtx.getGraph(), vertices2));
+        case LibiELParser.LLongArrow -> VerticeSetOps.intersect(
+            VerticeSetOps.flowIn(visitorCtx.getGraph(), vertices),
+            VerticeSetOps.flowOut(visitorCtx.getGraph(), vertices2));
+        default -> vertices;
+      };
     }
     return vertices;
   }
@@ -133,20 +107,13 @@ public class LibiELVSVisitor extends LibiELBaseVisitor<VerticeSet> {
   public VerticeSet visitVsUnaryFlow(VsUnaryFlowContext ctx) {
     var vertices = visitVsFlow(ctx.vsFlow());
     for (var symbol : getSymbolList(ctx, 1)) {
-      switch (symbol) {
-        case LibiELParser.RArrow:
-          vertices = VerticeSetOps.directOut(visitorCtx.getGraph(), vertices);
-          break;
-        case LibiELParser.LArrow:
-          vertices = VerticeSetOps.directIn(visitorCtx.getGraph(), vertices);
-          break;
-        case LibiELParser.RLongArrow:
-          vertices = VerticeSetOps.flowOut(visitorCtx.getGraph(), vertices);
-          break;
-        case LibiELParser.LLongArrow:
-          vertices = VerticeSetOps.flowIn(visitorCtx.getGraph(), vertices);
-          break;
-      }
+      vertices = switch (symbol) {
+        case LibiELParser.RArrow -> VerticeSetOps.directOut(visitorCtx.getGraph(), vertices);
+        case LibiELParser.LArrow -> VerticeSetOps.directIn(visitorCtx.getGraph(), vertices);
+        case LibiELParser.RLongArrow -> VerticeSetOps.flowOut(visitorCtx.getGraph(), vertices);
+        case LibiELParser.LLongArrow -> VerticeSetOps.flowIn(visitorCtx.getGraph(), vertices);
+        default -> vertices;
+      };
     }
     return vertices;
   }

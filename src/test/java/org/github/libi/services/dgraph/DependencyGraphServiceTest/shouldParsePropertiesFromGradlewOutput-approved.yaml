@@ -1,0 +1,470 @@
+---
+- name: "spring-boot-build"
+  dir: "/project/path"
+  root: true
+- name: ":build-plugin"
+  parent:
+    name: "spring-boot-build"
+    dir: "/project/path"
+    root: true
+  dir: "/project/path"
+  root: false
+- name: ":build-plugin:spring-boot-antlib"
+  parent:
+    name: ":build-plugin"
+    parent:
+      name: "spring-boot-build"
+      dir: "/project/path"
+      root: true
+    dir: "/project/path"
+    root: false
+  dir: "/project/path"
+  root: false
+- name: ":build-plugin:spring-boot-gradle-plugin"
+  parent:
+    name: ":build-plugin"
+    parent:
+      name: "spring-boot-build"
+      dir: "/project/path"
+      root: true
+    dir: "/project/path"
+    root: false
+  dir: "/project/path"
+  root: false
+- name: ":build-plugin:spring-boot-maven-plugin"
+  parent:
+    name: ":build-plugin"
+    parent:
+      name: "spring-boot-build"
+      dir: "/project/path"
+      root: true
+    dir: "/project/path"
+    root: false
+  dir: "/project/path"
+  root: false
+- name: ":buildpack"
+  parent:
+    name: "spring-boot-build"
+    dir: "/project/path"
+    root: true
+  dir: "/project/path"
+  root: false
+- name: ":buildpack:spring-boot-buildpack-platform"
+  parent:
+    name: ":buildpack"
+    parent:
+      name: "spring-boot-build"
+      dir: "/project/path"
+      root: true
+    dir: "/project/path"
+    root: false
+  dir: "/project/path"
+  root: false
+- name: ":cli"
+  parent:
+    name: "spring-boot-build"
+    dir: "/project/path"
+    root: true
+  dir: "/project/path"
+  root: false
+- name: ":cli:spring-boot-cli"
+  parent:
+    name: ":cli"
+    parent:
+      name: "spring-boot-build"
+      dir: "/project/path"
+      root: true
+    dir: "/project/path"
+    root: false
+  dir: "/project/path"
+  root: false
+- name: ":configuration-metadata"
+  parent:
+    name: "spring-boot-build"
+    dir: "/project/path"
+    root: true
+  dir: "/project/path"
+  root: false
+- name: ":configuration-metadata:spring-boot-configuration-metadata"
+  parent:
+    name: ":configuration-metadata"
+    parent:
+      name: "spring-boot-build"
+      dir: "/project/path"
+      root: true
+    dir: "/project/path"
+    root: false
+  dir: "/project/path"
+  root: false
+- name: ":configuration-metadata:spring-boot-configuration-metadata-changelog-generator"
+  parent:
+    name: ":configuration-metadata"
+    parent:
+      name: "spring-boot-build"
+      dir: "/project/path"
+      root: true
+    dir: "/project/path"
+    root: false
+  dir: "/project/path"
+  root: false
+- name: ":configuration-metadata:spring-boot-configuration-processor"
+  parent:
+    name: ":configuration-metadata"
+    parent:
+      name: "spring-boot-build"
+      dir: "/project/path"
+      root: true
+    dir: "/project/path"
+    root: false
+  dir: "/project/path"
+  root: false
+- name: ":core"
+  parent:
+    name: "spring-boot-build"
+    dir: "/project/path"
+    root: true
+  dir: "/project/path"
+  root: false
+- name: ":core:spring-boot"
+  parent:
+    name: ":core"
+    parent:
+      name: "spring-boot-build"
+      dir: "/project/path"
+      root: true
+    dir: "/project/path"
+    root: false
+  dir: "/project/path"
+  root: false
+- name: ":core:spring-boot-autoconfigure"
+  parent:
+    name: ":core"
+    parent:
+      name: "spring-boot-build"
+      dir: "/project/path"
+      root: true
+    dir: "/project/path"
+    root: false
+  dir: "/project/path"
+  root: false
+- name: ":core:spring-boot-autoconfigure-processor"
+  parent:
+    name: ":core"
+    parent:
+      name: "spring-boot-build"
+      dir: "/project/path"
+      root: true
+    dir: "/project/path"
+    root: false
+  dir: "/project/path"
+  root: false
+- name: ":core:spring-boot-docker-compose"
+  parent:
+    name: ":core"
+    parent:
+      name: "spring-boot-build"
+      dir: "/project/path"
+      root: true
+    dir: "/project/path"
+    root: false
+  dir: "/project/path"
+  root: false
+- name: ":core:spring-boot-properties-migrator"
+  parent:
+    name: ":core"
+    parent:
+      name: "spring-boot-build"
+      dir: "/project/path"
+      root: true
+    dir: "/project/path"
+    root: false
+  dir: "/project/path"
+  root: false
+- name: ":core:spring-boot-test"
+  parent:
+    name: ":core"
+    parent:
+      name: "spring-boot-build"
+      dir: "/project/path"
+      root: true
+    dir: "/project/path"
+    root: false
+  dir: "/project/path"
+  root: false
+- name: ":core:spring-boot-test-autoconfigure"
+  parent:
+    name: ":core"
+    parent:
+      name: "spring-boot-build"
+      dir: "/project/path"
+      root: true
+    dir: "/project/path"
+    root: false
+  dir: "/project/path"
+  root: false
+- name: ":core:spring-boot-testcontainers"
+  parent:
+    name: ":core"
+    parent:
+      name: "spring-boot-build"
+      dir: "/project/path"
+      root: true
+    dir: "/project/path"
+    root: false
+  dir: "/project/path"
+  root: false
+- name: ":documentation"
+  parent:
+    name: "spring-boot-build"
+    dir: "/project/path"
+    root: true
+  dir: "/project/path"
+  root: false
+- name: ":documentation:spring-boot-actuator-docs"
+  parent:
+    name: ":documentation"
+    parent:
+      name: "spring-boot-build"
+      dir: "/project/path"
+      root: true
+    dir: "/project/path"
+    root: false
+  dir: "/project/path"
+  root: false
+- name: ":documentation:spring-boot-docs"
+  parent:
+    name: ":documentation"
+    parent:
+      name: "spring-boot-build"
+      dir: "/project/path"
+      root: true
+    dir: "/project/path"
+    root: false
+  dir: "/project/path"
+  root: false
+- name: ":integration-test"
+  parent:
+    name: "spring-boot-build"
+    dir: "/project/path"
+    root: true
+  dir: "/project/path"
+  root: false
+- name: ":integration-test:spring-boot-actuator-integration-tests"
+  parent:
+    name: ":integration-test"
+    parent:
+      name: "spring-boot-build"
+      dir: "/project/path"
+      root: true
+    dir: "/project/path"
+    root: false
+  dir: "/project/path"
+  root: false
+- name: ":integration-test:spring-boot-configuration-processor-integration-tests"
+  parent:
+    name: ":integration-test"
+    parent:
+      name: "spring-boot-build"
+      dir: "/project/path"
+      root: true
+    dir: "/project/path"
+    root: false
+  dir: "/project/path"
+  root: false
+- name: ":integration-test:spring-boot-integration-tests"
+  parent:
+    name: ":integration-test"
+    parent:
+      name: "spring-boot-build"
+      dir: "/project/path"
+      root: true
+    dir: "/project/path"
+    root: false
+  dir: "/project/path"
+  root: false
+- name: ":integration-test:spring-boot-loader-integration-tests"
+  parent:
+    name: ":integration-test"
+    parent:
+      name: "spring-boot-build"
+      dir: "/project/path"
+      root: true
+    dir: "/project/path"
+    root: false
+  dir: "/project/path"
+  root: false
+- name: ":integration-test:spring-boot-server-integration-tests"
+  parent:
+    name: ":integration-test"
+    parent:
+      name: "spring-boot-build"
+      dir: "/project/path"
+      root: true
+    dir: "/project/path"
+    root: false
+  dir: "/project/path"
+  root: false
+- name: ":integration-test:spring-boot-sni-integration-tests"
+  parent:
+    name: ":integration-test"
+    parent:
+      name: "spring-boot-build"
+      dir: "/project/path"
+      root: true
+    dir: "/project/path"
+    root: false
+  dir: "/project/path"
+  root: false
+- name: ":integration-test:spring-boot-test-integration-tests"
+  parent:
+    name: ":integration-test"
+    parent:
+      name: "spring-boot-build"
+      dir: "/project/path"
+      root: true
+    dir: "/project/path"
+    root: false
+  dir: "/project/path"
+  root: false
+- name: ":loader"
+  parent:
+    name: "spring-boot-build"
+    dir: "/project/path"
+    root: true
+  dir: "/project/path"
+  root: false
+- name: ":loader:spring-boot-jarmode-tools"
+  parent:
+    name: ":loader"
+    parent:
+      name: "spring-boot-build"
+      dir: "/project/path"
+      root: true
+    dir: "/project/path"
+    root: false
+  dir: "/project/path"
+  root: false
+- name: ":loader:spring-boot-loader"
+  parent:
+    name: ":loader"
+    parent:
+      name: "spring-boot-build"
+      dir: "/project/path"
+      root: true
+    dir: "/project/path"
+    root: false
+  dir: "/project/path"
+  root: false
+- name: ":loader:spring-boot-loader-tools"
+  parent:
+    name: ":loader"
+    parent:
+      name: "spring-boot-build"
+      dir: "/project/path"
+      root: true
+    dir: "/project/path"
+    root: false
+  dir: "/project/path"
+  root: false
+- name: ":module"
+  parent:
+    name: "spring-boot-build"
+    dir: "/project/path"
+    root: true
+  dir: "/project/path"
+  root: false
+- name: ":module:spring-boot-activemq"
+  parent:
+    name: ":module"
+    parent:
+      name: "spring-boot-build"
+      dir: "/project/path"
+      root: true
+    dir: "/project/path"
+    root: false
+  dir: "/project/path"
+  root: false
+- name: ":module:spring-boot-actuator"
+  parent:
+    name: ":module"
+    parent:
+      name: "spring-boot-build"
+      dir: "/project/path"
+      root: true
+    dir: "/project/path"
+    root: false
+  dir: "/project/path"
+  root: false
+- name: ":module:spring-boot-actuator-autoconfigure"
+  parent:
+    name: ":module"
+    parent:
+      name: "spring-boot-build"
+      dir: "/project/path"
+      root: true
+    dir: "/project/path"
+    root: false
+  dir: "/project/path"
+  root: false
+- name: ":module:spring-boot-amqp"
+  parent:
+    name: ":module"
+    parent:
+      name: "spring-boot-build"
+      dir: "/project/path"
+      root: true
+    dir: "/project/path"
+    root: false
+  dir: "/project/path"
+  root: false
+- name: ":starter:spring-boot-starter-zipkin"
+  parent:
+    name: ":module"
+    parent:
+      name: "spring-boot-build"
+      dir: "/project/path"
+      root: true
+    dir: "/project/path"
+    root: false
+  dir: "/project/path"
+  root: false
+- name: ":starter:spring-boot-starter-zipkin-test"
+  parent:
+    name: ":module"
+    parent:
+      name: "spring-boot-build"
+      dir: "/project/path"
+      root: true
+    dir: "/project/path"
+    root: false
+  dir: "/project/path"
+  root: false
+- name: ":test-support"
+  parent:
+    name: "spring-boot-build"
+    dir: "/project/path"
+    root: true
+  dir: "/project/path"
+  root: false
+- name: ":test-support:spring-boot-docker-test-support"
+  parent:
+    name: ":test-support"
+    parent:
+      name: "spring-boot-build"
+      dir: "/project/path"
+      root: true
+    dir: "/project/path"
+    root: false
+  dir: "/project/path"
+  root: false
+- name: ":test-support:spring-boot-test-support"
+  parent:
+    name: ":test-support"
+    parent:
+      name: "spring-boot-build"
+      dir: "/project/path"
+      root: true
+    dir: "/project/path"
+    root: false
+  dir: "/project/path"
+  root: false
