@@ -1,18 +1,18 @@
 /*
- * Copyright (c) 2022. Bartłomiej Kochanowski
+ * Copyright (c) 2022-2026. Bartłomiej Kochanowski
  * Use of this file is governed by the BSD 3-clause license that
  * can be found in the LICENSE.txt file in the project root.
- *
  */
 
 package org.github.libi.services.libiel;
+
+import org.github.libi.services.dgraph.DependencyFlow;
+import org.github.libi.services.dgraph.DependencyGraph;
 
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
-import org.github.libi.services.dgraph.DependencyFlow;
-import org.github.libi.services.dgraph.DependencyGraph;
 
 public class VerticeSetOps {
 
@@ -30,7 +30,6 @@ public class VerticeSetOps {
   }
 
   public static VerticeSet re(VerticeSet vs, String re) {
-    var result = new VerticeSet();
     var pattern = Pattern.compile(re);
     return new VerticeSet(
         vs.getId2artifact().values().stream()
@@ -39,7 +38,6 @@ public class VerticeSetOps {
   }
 
   public static VerticeSet gre(VerticeSet vs, String re) {
-    var result = new VerticeSet();
     var pattern = Pattern.compile(re);
     return new VerticeSet(
         vs.getGroupedArtifacts().entrySet().stream()

@@ -1,39 +1,35 @@
 /*
- * Copyright (c) 2022. Bartłomiej Kochanowski
+ * Copyright (c) 2022-2026. Bartłomiej Kochanowski
  * Use of this file is governed by the BSD 3-clause license that
  * can be found in the LICENSE.txt file in the project root.
- *
  */
 
 package org.github.libi.cli;
 
-import java.io.File;
-import java.io.IOException;
-import java.util.Comparator;
-import java.util.HashSet;
-import java.util.Set;
-import java.util.TreeSet;
-import java.util.stream.Collectors;
 import lombok.Getter;
 import lombok.Setter;
-import org.github.libi.services.dgraph.Artifact;
-import org.github.libi.services.dgraph.ColorService;
-import org.github.libi.services.dgraph.Dependency;
-import org.github.libi.services.dgraph.DependencyGraph;
-import org.github.libi.services.dgraph.DependencyGraphOps;
-import org.github.libi.services.dgraph.DependencyGraphService;
+import org.github.libi.services.dgraph.*;
 import org.github.libi.services.extapp.GraphVizService;
 import org.github.libi.services.extapp.ImageViewerService;
 import org.github.libi.services.libiel.LibiELService;
 import org.jgrapht.Graph;
 import org.jgrapht.graph.AsSubgraph;
-import org.springframework.shell.standard.ShellComponent;
-import org.springframework.shell.standard.ShellMethod;
-import org.springframework.shell.standard.ShellOption;
+import org.springframework.shell.core.command.CommandContext;
+import org.springframework.shell.core.command.annotation.Argument;
+import org.springframework.shell.core.command.annotation.Command;
+import org.springframework.shell.core.command.annotation.Option;
+import org.springframework.stereotype.Component;
+
+import java.io.File;
+import java.util.Comparator;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.TreeSet;
+import java.util.stream.Collectors;
 
 @Getter
 @Setter
-@ShellComponent
+@Component
 public class DependencyGraphCommand {
 
   private final DependencyGraphService dependencyGraphService;
@@ -58,82 +54,81 @@ public class DependencyGraphCommand {
     this.graphVizService = graphVizService;
   }
 
-  @ShellMethod("Scan directories to create dependency graph")
+  @Command("Scan directories to create dependency graph")
   public void scanDir(
-      Set<String> dirs,
-      String graph) {
+      @Argument(index = 0, description = "list of directories to scan") Set<String> dirs,
+      @Argument(index = 1, description = "name of the graph") String graph) {
     var dgraph = dependencyGraphService.buildDependencyGraphUsingGradlew(dirs);
     dependencyGraphService.saveGraph(dgraph, new File("graphs/" + graph + ".json"));
   }
 
-  @ShellMethod("Load dependency graph")
+  @Command("Load dependency graph")
   public void load(
-      String graph) {
+      @Argument(index = 0, description = "name of the graph") String graph, CommandContext ctx) {
     dependencyGraphService.loadGraph(new File("graphs/" + graph + ".json"));
-    System.out.printf(
+    ctx.outputWriter().printf(
         "Loaded graph with %d artifacts.\n", dependencyGraphService.getWorkingGraph().getGraph()
             .vertexSet()
             .size());
   }
 
-  @ShellMethod("Set color for artifacts filtered by expression")
+  @Command("Set color for artifacts filtered by expression")
   public void color(
-      String color,
-      String expr) {
+      @Argument(index = 0, description = "color name") String color,
+      @Argument(index = 1, description = "expression selecting artifacts to be colored") String expr) {
     colorService.setColor(color, expr);
   }
 
-  @ShellMethod("List colors")
-  public void colors() {
+  @Command("List colors")
+  public void colors(CommandContext ctx) {
     var maxWidth = colorService.getColors().keySet().stream()
         .map(String::length)
         .max(Integer::compareTo)
         .orElse(0);
-    colorService.getColors().entrySet().forEach(e -> {
-      System.out.printf("%-" + maxWidth + "s : \"%s\"\n", e.getKey(), e.getValue());
-    });
+    colorService.getColors().forEach((key, value) ->
+        ctx.outputWriter().printf("%-" + maxWidth + "s : \"%s\"\n", key, value));
   }
 
-  @ShellMethod("Remove colors settings")
+  @Command("Remove colors settings")
   public void clearColors() {
     colorService.clear();
   }
 
-  @ShellMethod("Add function")
+  @Command("Add function")
   public void function(
-      String name,
-      String expr) {
+      @Argument(index = 0, description = "function name") String name,
+      @Argument(index = 1, description = "expression defining function") String expr) {
     libiELService.addFunction(name, expr);
   }
 
-  @ShellMethod("List LibiEL functions")
-  public void functions() {
+  @Command("List LibiEL functions")
+  public void functions(CommandContext ctx) {
     var functions = libiELService.getSortedFunctions();
     var maxWidth = functions.stream()
         .map(f -> f.getSignature().getName().length())
         .max(Integer::compareTo)
         .orElse(0);
     functions.forEach(f -> {
-      System.out.printf("%-" + (maxWidth) + "s : ", f.getSignature().getName());
+      ctx.outputWriter().printf("%-" + (maxWidth) + "s : ", f.getSignature().getName());
       if (!f.getSignature().getArguments().isEmpty()) {
-        System.out.print(f.getSignature().getArguments() + " ");
+        ctx.outputWriter().print(f.getSignature().getArguments() + " ");
       }
-      System.out.println(f.getDescription());
+      ctx.outputWriter().println(f.getDescription());
     });
   }
 
-  @ShellMethod("Export as dot file")
+  @Command("Export as dot file")
   public void diagram(
-      String expr,
-      @ShellOption(defaultValue = "diagram") String name,
-      boolean show,
-      @ShellOption(defaultValue = "100") int maxSize,
-      boolean transitive)
-      throws InterruptedException {
+      @Argument(index = 0, description = "expression selecting artifacts visible on the graph") String expr,
+      @Option(defaultValue = "diagram", description = "name of the diagram file") String name,
+      @Option boolean show,
+      @Option(defaultValue = "100") int maxSize,
+      @Option boolean transitive,
+      CommandContext ctx) {
     var vs = libiELService.filter(expr);
     Graph<Artifact, Dependency> subgraph = new AsSubgraph<>(
         dependencyGraphService.getWorkingGraph().getGraph(), new HashSet<>(vs.getArtifacts()));
-    System.out.printf("Created diagram with %d artifacts\n", subgraph.vertexSet().size());
+    ctx.outputWriter().printf("Created diagram with %d artifacts\n", subgraph.vertexSet().size());
     var colorMap = colorService.getColorForVertices(new DependencyGraph(subgraph));
     if (transitive) {
       subgraph = DependencyGraphOps.findTransitiveDependencies(
@@ -146,32 +141,42 @@ public class DependencyGraphCommand {
           imageViewerService.openInViewer(new File("diagrams/" + name + ".png"));
         }
       } else {
-        System.out.println("Diagram too big to show. Generated only dot file.");
+        ctx.outputWriter().println("Diagram too big to show. Generated only dot file.");
       }
     }
   }
 
-  @ShellMethod("List artifacts")
+  @Command("List artifacts")
   public void list(
-      String expr) {
+      @Argument(index = 0, description = "expression selecting artifacts") String expr, CommandContext ctx) {
     var vs = libiELService.filter(expr);
-    System.out.printf("Found %d artifacts:\n", vs.getArtifacts().size());
+    ctx.outputWriter().printf("Found %d artifacts:\n", vs.getArtifacts().size());
     vs.getArtifacts().stream()
         .map(Artifact::getId)
         .sorted()
-        .forEach(System.out::println);
+        .forEach(ctx.outputWriter()::println);
   }
 
-  @ShellMethod("Count artifacts")
-  public void count(
-      String expr) {
+  @Command("Save filtered graph")
+  public void save(
+      @Argument(index = 0, description = "expression selecting artifacts") String expr,
+      @Argument(index = 1, description = "name of the graph") String graph, CommandContext ctx) {
     var vs = libiELService.filter(expr);
-    System.out.printf("Found %d artifacts\n", vs.getArtifacts().size());
+    Graph<Artifact, Dependency> subgraph = new AsSubgraph<>(
+        dependencyGraphService.getWorkingGraph().getGraph(), new HashSet<>(vs.getArtifacts()));
+    dependencyGraphService.saveGraph(new DependencyGraph(subgraph), new File("graphs/" + graph + ".json"));
   }
 
-  @ShellMethod("Topological sort")
+  @Command("Count artifacts")
+  public void count(
+      @Argument(index = 0, description = "expression selecting artifacts") String expr, CommandContext ctx) {
+    var vs = libiELService.filter(expr);
+    ctx.outputWriter().printf("Found %d artifacts\n", vs.getArtifacts().size());
+  }
+
+  @Command("Topological sort")
   public void tsort(
-      String expr) {
+      @Argument(index = 0, description = "expression selecting artifacts") String expr, CommandContext ctx) {
     var vs = libiELService.filter(expr);
     var subgraph = new AsSubgraph<>(
         dependencyGraphService.getWorkingGraph().getGraph(), new HashSet<>(vs.getArtifacts()));
@@ -180,7 +185,7 @@ public class DependencyGraphCommand {
         .forEach(cArtifacts::add);
     while (!cArtifacts.isEmpty()) {
       var cArtifact = cArtifacts.first();
-      System.out.println(cArtifact.getId());
+      ctx.outputWriter().println(cArtifact.getId());
       var nb = subgraph.incomingEdgesOf(cArtifact).stream().map(subgraph::getEdgeSource).collect(
           Collectors.toSet());
       subgraph.removeVertex(cArtifact);
@@ -189,12 +194,12 @@ public class DependencyGraphCommand {
     }
     var remaining = subgraph.vertexSet();
     if (!remaining.isEmpty()) {
-      System.out.println(
+      ctx.outputWriter().println(
           "\n !!! WARNING !!! could not sort all artifacts due to cycles. Remaining artifacts :\n");
       remaining.stream()
           .map(Artifact::getId)
           .sorted()
-          .forEach(System.out::println);
+          .forEach(ctx.outputWriter()::println);
     }
   }
 }

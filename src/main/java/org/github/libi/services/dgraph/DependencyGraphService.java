@@ -1,28 +1,14 @@
 /*
- * Copyright (c) 2022. Bartłomiej Kochanowski
+ * Copyright (c) 2022-2026. Bartłomiej Kochanowski
  * Use of this file is governed by the BSD 3-clause license that
  * can be found in the LICENSE.txt file in the project root.
- *
  */
 
 package org.github.libi.services.dgraph;
 
-import java.io.*;
-import java.nio.file.Files;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Map.Entry;
-import java.util.Optional;
-import java.util.Set;
-import java.util.concurrent.atomic.AtomicReference;
-import java.util.regex.Pattern;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.tuple.Pair;
 import org.github.libi.cmdtree.GradleCommandTreeReader;
 import org.github.libi.services.libiel.VerticeSet;
 import org.jgrapht.Graph;
@@ -30,17 +16,26 @@ import org.jgrapht.nio.Attribute;
 import org.jgrapht.nio.AttributeType;
 import org.jgrapht.nio.DefaultAttribute;
 import org.jgrapht.nio.dot.DOTExporter;
-import org.jgrapht.nio.json.JSONExporter;
-import org.jgrapht.nio.json.JSONImporter;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.util.*;
+import java.util.Map.Entry;
+import java.util.concurrent.atomic.AtomicReference;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+
+@Slf4j
 @Service
+@RequiredArgsConstructor
 public class DependencyGraphService {
 
   private final AtomicReference<DependencyGraph> workingGraph = new AtomicReference<>();
 
-  private GradlewService gradlewService;
+  private final GradlewService gradlewService;
 
   public DependencyGraph buildDependencyGraphUsingGradlew(Set<String> dirs) {
     var graph = new DependencyGraph();
@@ -49,106 +44,47 @@ public class DependencyGraphService {
     return graph;
   }
 
-  @Autowired
-  public void setGradlewService(GradlewService gradlewService) {
-    this.gradlewService = gradlewService;
-  }
-
   public List<Project> getProjects(File dir) {
     var listener = new ProjectsTreeLineListener();
     var treeReader = new GradleCommandTreeReader(listener);
-    gradlewService.processGradlewProjectsOutput(dir,
-        treeReader::readLines
-    );
+    try (var lines = gradlewService.getGradlewProjectsOutput(dir)) {
+      treeReader.readLines(lines);
+    }
     listener.getProjects().forEach(project -> project.setDir(dir));
     return listener.getProjects();
   }
 
-  public void scanDependencies(Project project, DependencyGraph graph,
-      Map<String, Artifact> project2Artifact) {
-    System.out.println("Scanning dependencies for project " + project.getName());
-    var artifact = project2Artifact.get(project.getName());
-    var listener = new DGraphTreeLineListener(graph, artifact);
+  public void scanDependencies(List<Project> projects, DependencyGraph graph,
+                               Map<String, Artifact> project2Artifact) {
+    var listener = new DGraphTreeLineListener(graph);
     var treeReader = new GradleCommandTreeReader(listener);
     listener.setProjectName2ArtifactDict(project2Artifact);
-    listener.addArtifact(artifact);
-    gradlewService.processGradlewDependencies(project, treeReader::readLines);
+    try (var output = gradlewService.getGradlewDependenciesOutput(projects)) {
+      treeReader.readLines(output);
+    }
   }
 
-  public Optional<Artifact> getArtifact(Project project) {
-    var properties = gradlewService.getProperties(project);
-    var group = properties.get("group");
-    var name = properties.get("name");
-    if (group != null && name != null) {
-      return Optional.of(new Artifact(group, name));
-    } else {
-      return Optional.empty();
-    }
+  public Map<String, Artifact> getArtifacts(List<Project> projects) {
+    var properties = gradlewService.getProperties(projects);
+    return properties.entrySet().stream()
+        .map(e -> Pair.of(e.getKey(), new Artifact(e.getValue().get("group"), e.getValue().get("name"))))
+        .collect(Collectors.toMap(Pair::getKey, Pair::getValue));
   }
 
   public void saveGraph(DependencyGraph dependencyGraph, File file) {
     try {
       Files.createDirectories(file.getParentFile().toPath());
-    } catch (IOException e) {
-      throw new RuntimeException(e);
-    }
-    var exporter = new JSONExporter<Artifact, Dependency>(Artifact::getId);
-    exporter.setVertexAttributeProvider((v) -> {
-      Map<String, Attribute> map = new LinkedHashMap<>();
-      map.put("isLibrary", DefaultAttribute.createAttribute(v.isLibrary()));
-      map.put("runtimeDependencies",
-          DefaultAttribute.createAttribute(
-              String.join(",", v.getRuntimeDependencies())));
-      map.put("compileDependencies",
-          DefaultAttribute.createAttribute(
-              String.join(",", v.getCompileDependencies())));
-      return map;
-    });
-    exporter.setEdgeAttributeProvider((e) -> {
-      Map<String, Attribute> map = new LinkedHashMap<>();
-      if (e.getType() != null) {
-        map.put("type", DefaultAttribute.createAttribute(e.getType().toString()));
+      try (var writer = new FileWriter(file)) {
+        GraphSerializationUtil.serializeGraph(dependencyGraph, writer);
       }
-      return map;
-    });
-    try (var writer = new FileWriter(file)) {
-      Files.createDirectories(file.getParentFile().toPath());
-      exporter.exportGraph(dependencyGraph.getGraph(), writer);
-    } catch (IOException e) {
+    } catch (Exception e) {
+      log.error("Couldn't save dependency graph to file {}", file.getName(), e);
+      throw new RuntimeException(e);
     }
   }
 
   public void loadGraph(File file) {
-    var importer = new JSONImporter<Artifact, Dependency>();
-    importer.setVertexFactory(Artifact::new);
-    importer.setVertexWithAttributesFactory((id, attrs) -> {
-      var v = new Artifact(id);
-      Optional.ofNullable(attrs.get("isLibrary"))
-          .map(Attribute::getValue)
-          .ifPresent(value -> {
-            if ("true".equals(value)) {
-              v.setLibrary(true);
-            }
-          });
-      Optional.ofNullable(attrs.get("runtimeDependencies"))
-          .map(Attribute::getValue)
-          .ifPresent(value -> v.getRuntimeDependencies().addAll(Arrays.asList(value.split(","))));
-      Optional.ofNullable(attrs.get("compileDependencies"))
-          .map(Attribute::getValue)
-          .ifPresent(value -> v.getCompileDependencies().addAll(Arrays.asList(value.split(","))));
-      return v;
-    });
-    importer.setEdgeWithAttributesFactory(attrs -> {
-      var dependency = new Dependency();
-      Optional.ofNullable(attrs.get("type"))
-          .map(Attribute::getValue)
-          .flatMap(Dependency.Type::fromString)
-          .ifPresent(dependency::setType);
-      return dependency;
-    });
-    var graph = new DependencyGraph();
-    importer.importGraph(graph.getGraph(), file);
-    this.workingGraph.set(graph);
+    this.workingGraph.set(GraphSerializationUtil.loadGraph(file));
   }
 
   public DependencyGraph getWorkingGraph() {
@@ -169,7 +105,7 @@ public class DependencyGraphService {
   }
 
   public void dotExport(Graph<Artifact, Dependency> graph, File file,
-      Map<String, VerticeSet> colorsToArtifacts) {
+                        Map<String, VerticeSet> colorsToArtifacts) {
     try {
       Files.createDirectories(file.getParentFile().toPath());
     } catch (IOException e) {
@@ -223,9 +159,10 @@ public class DependencyGraphService {
   }
 
   private void addDependency(File dir, DependencyGraph graph) {
+    log.info("Processing gradle project in directory {}", dir.getPath());
     var projects = getProjects(dir);
     var project2Artifact = new HashMap<String, Artifact>();
-    projects.forEach(project -> getArtifact(project).ifPresent(artifact -> project2Artifact.put(project.getName(), artifact)));
-    getProjects(dir).forEach(project -> scanDependencies(project, graph, project2Artifact));
+    project2Artifact.putAll(getArtifacts(projects));
+    scanDependencies(getProjects(dir), graph, project2Artifact);
   }
 }

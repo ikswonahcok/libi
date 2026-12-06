@@ -34,3 +34,10 @@ out/
 
 ### VS Code ###
 .vscode/
+
+### Other ###
+/graphs/
+/libi.log
+/shell.log
+/diagrams/
+/.approvej/

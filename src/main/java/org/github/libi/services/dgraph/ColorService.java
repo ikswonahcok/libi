@@ -1,19 +1,19 @@
 /*
- * Copyright (c) 2022. Bartłomiej Kochanowski
+ * Copyright (c) 2022-2026. Bartłomiej Kochanowski
  * Use of this file is governed by the BSD 3-clause license that
  * can be found in the LICENSE.txt file in the project root.
- *
  */
 
 package org.github.libi.services.dgraph;
+
+import org.github.libi.services.libiel.LibiELService;
+import org.github.libi.services.libiel.VerticeSet;
+import org.springframework.stereotype.Service;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.stream.Collectors;
-import org.github.libi.services.libiel.LibiELService;
-import org.github.libi.services.libiel.VerticeSet;
-import org.springframework.stereotype.Service;
 
 @Service
 public class ColorService {

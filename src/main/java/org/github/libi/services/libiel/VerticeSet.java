@@ -1,25 +1,19 @@
 /*
- * Copyright (c) 2022. Bartłomiej Kochanowski
+ * Copyright (c) 2022-2026. Bartłomiej Kochanowski
  * Use of this file is governed by the BSD 3-clause license that
  * can be found in the LICENSE.txt file in the project root.
- *
  */
 
 package org.github.libi.services.libiel;
 
-import java.util.Collection;
-import java.util.Collections;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-import java.util.function.Function;
-import java.util.stream.Collectors;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.Data;
 import org.github.libi.services.dgraph.Artifact;
 
-@Getter
-@Setter
+import java.util.*;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+
+@Data
 public class VerticeSet {
 
   private final Map<String, Artifact> id2artifact;

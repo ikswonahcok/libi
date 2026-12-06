@@ -1,0 +1,14 @@
+[
+  commons-logging:commons-logging,
+  io.micrometer:micrometer-commons,
+  io.micrometer:micrometer-observation,
+  org.jspecify:jspecify,
+  org.slf4j:slf4j-api,
+  org.springframework.data:spring-data-commons,
+  org.springframework:spring-aop,
+  org.springframework:spring-beans,
+  org.springframework:spring-context,
+  org.springframework:spring-core,
+  org.springframework:spring-expression,
+  org.springframework:spring-tx
+]

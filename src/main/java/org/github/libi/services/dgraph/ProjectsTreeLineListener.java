@@ -1,19 +1,19 @@
 /*
- * Copyright (c) 2022. Bartłomiej Kochanowski
+ * Copyright (c) 2022-2026. Bartłomiej Kochanowski
  * Use of this file is governed by the BSD 3-clause license that
  * can be found in the LICENSE.txt file in the project root.
- *
  */
 
 package org.github.libi.services.dgraph;
+
+import lombok.Getter;
+import lombok.Setter;
+import org.github.libi.cmdtree.GradleCommandTreeReader;
 
 import java.util.Deque;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
-import lombok.Getter;
-import lombok.Setter;
-import org.github.libi.cmdtree.GradleCommandTreeReader;
 
 @Getter
 @Setter

@@ -1,0 +1,7 @@
+[
+  org.springframework.amqp:spring-rabbit,
+  org.springframework.boot:spring-boot,
+  org.springframework.boot:spring-boot-amqp,
+  org.springframework.boot:spring-boot-transaction,
+  org.springframework:spring-messaging
+]
