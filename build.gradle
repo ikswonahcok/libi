@@ -26,7 +26,6 @@ repositories {
 dependencies {
     antlr "org.antlr:antlr4:${antlrVersion}"
     compileOnly "org.antlr:antlr4-runtime:${antlrVersion}"
-    implementation "org.springframework.boot:spring-boot-starter-aspectj"
     implementation "org.springframework.shell:spring-shell-starter:${springShellVersion}"
     implementation "org.springframework.shell:spring-shell-jline:${springShellVersion}"
     implementation "org.jgrapht:jgrapht-core:${jgraphtVersion}"
