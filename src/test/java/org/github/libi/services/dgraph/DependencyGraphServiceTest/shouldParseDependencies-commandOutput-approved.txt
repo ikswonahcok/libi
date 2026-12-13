@@ -1,0 +1,5 @@
+[
+  Processing artifacts for project spring-boot-build artifact org.springframework.boot:spring-boot-build,
+  Processing artifacts for project :module:spring-boot-amqp artifact org.springframework.boot:spring-boot-amqp,
+  Processing artifacts for project :module:spring-boot-data-jdbc artifact org.springframework.boot:spring-boot-data-jdbc
+]

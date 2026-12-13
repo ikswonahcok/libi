@@ -7,6 +7,7 @@
 package org.github.libi.cli;
 
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import org.github.libi.services.dgraph.*;
 import org.github.libi.services.extapp.GraphVizService;
@@ -30,46 +31,36 @@ import java.util.stream.Collectors;
 @Getter
 @Setter
 @Component
+@RequiredArgsConstructor
 public class DependencyGraphCommand {
 
   private final DependencyGraphService dependencyGraphService;
-
   private final LibiELService libiELService;
-
   private final ColorService colorService;
-
   private final ImageViewerService imageViewerService;
-
   private final GraphVizService graphVizService;
-
-  public DependencyGraphCommand(
-      DependencyGraphService dependencyGraphService,
-      LibiELService libiELService, ColorService colorService,
-      ImageViewerService imageViewerService,
-      GraphVizService graphVizService) {
-    this.dependencyGraphService = dependencyGraphService;
-    this.libiELService = libiELService;
-    this.colorService = colorService;
-    this.imageViewerService = imageViewerService;
-    this.graphVizService = graphVizService;
-  }
+  private final SpringShellCommandOutputService springShellCommandOutputService;
 
   @Command("Scan directories to create dependency graph")
   public void scanDir(
       @Argument(index = 0, description = "list of directories to scan") Set<String> dirs,
-      @Argument(index = 1, description = "name of the graph") String graph) {
-    var dgraph = dependencyGraphService.buildDependencyGraphUsingGradlew(dirs);
-    dependencyGraphService.saveGraph(dgraph, new File("graphs/" + graph + ".json"));
+      @Argument(index = 1, description = "name of the graph") String graph, CommandContext ctx) {
+    springShellCommandOutputService.runWithCommandContext(ctx, () -> {
+      var dgraph = dependencyGraphService.buildDependencyGraphUsingGradlew(dirs);
+      dependencyGraphService.saveGraph(dgraph, new File("graphs/" + graph + ".json"));
+    });
   }
 
   @Command("Load dependency graph")
   public void load(
       @Argument(index = 0, description = "name of the graph") String graph, CommandContext ctx) {
-    dependencyGraphService.loadGraph(new File("graphs/" + graph + ".json"));
-    ctx.outputWriter().printf(
-        "Loaded graph with %d artifacts.\n", dependencyGraphService.getWorkingGraph().getGraph()
-            .vertexSet()
-            .size());
+    springShellCommandOutputService.runWithCommandContext(ctx, () -> {
+      dependencyGraphService.loadGraph(new File("graphs/" + graph + ".json"));
+      ctx.outputWriter().printf(
+          "Loaded graph with %d artifacts.\n", dependencyGraphService.getWorkingGraph().getGraph()
+              .vertexSet()
+              .size());
+    });
   }
 
   @Command("Set color for artifacts filtered by expression")

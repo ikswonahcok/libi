@@ -34,8 +34,8 @@ import java.util.stream.Stream;
 public class DependencyGraphService {
 
   private final AtomicReference<DependencyGraph> workingGraph = new AtomicReference<>();
-
   private final GradlewService gradlewService;
+  private final CommandOutputService commandOutputService;
 
   public DependencyGraph buildDependencyGraphUsingGradlew(Set<String> dirs) {
     var graph = new DependencyGraph();
@@ -56,7 +56,7 @@ public class DependencyGraphService {
 
   public void scanDependencies(List<Project> projects, DependencyGraph graph,
                                Map<String, Artifact> project2Artifact) {
-    var listener = new DGraphTreeLineListener(graph);
+    var listener = new DGraphTreeLineListener(graph, commandOutputService);
     var treeReader = new GradleCommandTreeReader(listener);
     listener.setProjectName2ArtifactDict(project2Artifact);
     try (var output = gradlewService.getGradlewDependenciesOutput(projects)) {
@@ -159,10 +159,9 @@ public class DependencyGraphService {
   }
 
   private void addDependency(File dir, DependencyGraph graph) {
-    log.info("Processing gradle project in directory {}", dir.getPath());
+    commandOutputService.printInfo("Processing gradle project in directory %s".formatted(dir.getPath()));
     var projects = getProjects(dir);
-    var project2Artifact = new HashMap<String, Artifact>();
-    project2Artifact.putAll(getArtifacts(projects));
+    var project2Artifact = new HashMap<>(getArtifacts(projects));
     scanDependencies(getProjects(dir), graph, project2Artifact);
   }
 }

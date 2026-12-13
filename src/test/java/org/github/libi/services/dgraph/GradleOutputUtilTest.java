@@ -80,7 +80,8 @@ class GradleOutputUtilTest {
       "group:name:1.2.3 -> 2.3.4, group:name",
       "group:name:1.2.3 (*), group:name",
       "group:name:1.2.3 -> 2.3.4 (*), group:name",
-      "group.org:name.subname:1.2.3 (*), group.org:name.subname"
+      "group.org:name.subname:1.2.3 (*), group.org:name.subname",
+      "group.org:name.subname2 -> 1.2.3-SNAPSHOT, group.org:name.subname2"
   })
   void shouldExtractArtifactDependencyInTree(String line, String artifactId) {
     var project = GradleOutputUtil.getArtifactDependencyInTree(line);

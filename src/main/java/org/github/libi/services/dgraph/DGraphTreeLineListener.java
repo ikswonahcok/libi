@@ -9,75 +9,98 @@ package org.github.libi.services.dgraph;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
-import lombok.extern.slf4j.Slf4j;
 import org.github.libi.cmdtree.GradleCommandTreeReader;
 
 import java.util.Deque;
 import java.util.LinkedList;
 import java.util.Map;
+import java.util.Optional;
 
-@Slf4j
 @Getter
 @Setter
 @RequiredArgsConstructor
 public class DGraphTreeLineListener implements GradleCommandTreeReader.NewLineListener {
 
   private final DependencyGraph graph;
+  private final CommandOutputService commandOutputService;
 
   private final Deque<Artifact> artifactStack = new LinkedList<>();
-
   private Artifact projectArtifact;
-
   private DependencyCategory currentCategory = null;
-
   private Map<String, Artifact> projectName2ArtifactDict;
 
   @Override
   public void onNewLine(int treeLevel, String text) {
     if (treeLevel == 0) {
       GradleOutputUtil.getProjectNameFromStartProjectSection(text)
-          .ifPresentOrElse(projectName -> {
-            log.info("Processing artifacts for project {}", projectName);
-            projectArtifact = projectName2ArtifactDict.get(projectName);
-            clearStack(0);
-            addArtifact(projectArtifact, treeLevel);
-            currentCategory = null;
-          }, () -> GradleOutputUtil.getDependencyCategory(text)
-              .ifPresentOrElse(c -> {
-                currentCategory = c;
-                clearStack(1);
-              }, () -> {
-                if (GradleOutputUtil.isUnknownCategory(text)) {
-                  currentCategory = null;
-                }
-                clearStack(1);
-              }));
+          .ifPresentOrElse(this::startProject, () -> tryToStartDependencyCategory(text));
     } else if (currentCategory != null) {
-      clearStack(treeLevel);
-      GradleOutputUtil.getProjectDependencyInTree(text)
-          .map(projectName2ArtifactDict::get)
-          .or(() -> GradleOutputUtil.getArtifactDependencyInTree(text))
-          .ifPresent(a -> addArtifact(a, treeLevel));
+      tryToAddDependencyInTree(treeLevel, text);
     }
   }
 
-  public void addArtifact(Artifact artifact, int treeLevel) {
-    if (artifactStack.isEmpty()) {
-      graph.addArtifact(artifact);
+  private void startProject(String projectName) {
+    projectArtifact = projectName2ArtifactDict.get(projectName);
+    if (projectArtifact == null) {
+      commandOutputService.printError("Can't find artifact for project %s".formatted(projectName));
     } else {
-      if (treeLevel > artifactStack.size()) {
-        log.warn("Can't process full dependency graph for artifact {} in project {}", artifact.getId(), projectArtifact.getId());
+      commandOutputService.printInfo(
+          "Processing artifacts for project %s artifact %s".formatted(projectName, projectArtifact.getId()));
+    }
+    clearStack(0);
+    graph.addArtifact(projectArtifact);
+    currentCategory = null;
+  }
+
+  private void tryToStartDependencyCategory(String text) {
+    GradleOutputUtil.getDependencyCategory(text)
+        .ifPresentOrElse(c -> {
+          currentCategory = c;
+          clearStack(0);
+        }, () -> {
+          if (GradleOutputUtil.isUnknownCategory(text)) {
+            currentCategory = null;
+          }
+          clearStack(0);
+        });
+  }
+
+  private void tryToAddDependencyInTree(int treeLevel, String text) {
+    clearStack(treeLevel - 1);
+    GradleOutputUtil.getProjectDependencyInTree(text)
+        .map(this::getProjectArtifact)
+        .or(() -> GradleOutputUtil.getArtifactDependencyInTree(text))
+        .ifPresent(a -> addArtifact(a, treeLevel));
+  }
+
+  private Artifact getProjectArtifact(String project) {
+    return Optional.ofNullable(project)
+        .map(projectName2ArtifactDict::get)
+        .orElseGet(() -> {
+          commandOutputService.printError("Can't find artifact for project %s".formatted(project));
+          return null;
+        });
+  }
+
+  private void addArtifact(Artifact artifact, int treeLevel) {
+    if (artifactStack.isEmpty()) {
+      graph.addDependency(projectArtifact, artifact);
+    } else {
+      if (treeLevel - 1 != artifactStack.size()) {
+        commandOutputService.printError(
+            "Can't process full dependency graph for artifact %s in project %s".formatted(artifact.getId(),
+                projectArtifact.getId()));
       } else {
         graph.addDependency(artifactStack.peekLast(), artifact);
       }
-      switch (currentCategory) {
-        case COMPILE_CLASSPATH:
-          projectArtifact.getCompileDependencies().add(artifact.getId());
-          break;
-        case RUNTIME_CLASSPATH:
-          projectArtifact.getRuntimeDependencies().add(artifact.getId());
-          break;
-      }
+    }
+    switch (currentCategory) {
+      case COMPILE_CLASSPATH:
+        projectArtifact.getCompileDependencies().add(artifact.getId());
+        break;
+      case RUNTIME_CLASSPATH:
+        projectArtifact.getRuntimeDependencies().add(artifact.getId());
+        break;
     }
     artifactStack.offer(artifact);
   }

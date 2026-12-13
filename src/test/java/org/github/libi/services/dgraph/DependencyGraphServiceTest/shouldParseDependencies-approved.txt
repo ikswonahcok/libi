@@ -9,8 +9,13 @@
   }, {
     "id" : "org.springframework.boot:spring-boot-amqp",
     "isLibrary" : false,
-    "runtimeDependencies" : "com.fasterxml.jackson.core:jackson-annotations,com.fasterxml.jackson:jackson-bom,com.github.docker-java:docker-java-api,com.github.docker-java:docker-java-transport,com.github.docker-java:docker-java-transport-zerodep,com.google.protobuf:protobuf-bom,com.querydsl:querydsl-bom,commons-codec:commons-codec,commons-io:commons-io,commons-logging:commons-logging,io.grpc:grpc-bom,io.micrometer:micrometer-bom,io.micrometer:micrometer-commons,io.micrometer:micrometer-observation,io.micrometer:micrometer-tracing-bom,io.netty:netty-bom,io.netty:netty-buffer,io.netty:netty-codec-base,io.netty:netty-codec-compression,io.netty:netty-codec-http,io.netty:netty-common,io.netty:netty-handler,io.netty:netty-resolver,io.netty:netty-transport,io.netty:netty-transport-classes-epoll,io.netty:netty-transport-classes-kqueue,io.netty:netty-transport-native-epoll,io.netty:netty-transport-native-kqueue,io.netty:netty-transport-native-unix-common,io.opentelemetry:opentelemetry-bom,io.projectreactor:reactor-bom,io.prometheus:prometheus-metrics-bom,io.prometheus:simpleclient_bom,io.rsocket:rsocket-bom,io.zipkin.brave:brave-bom,io.zipkin.reporter2:zipkin-reporter-bom,net.java.dev.jna:jna,org.apache.activemq:activemq-bom,org.apache.artemis:artemis-bom,org.apache.cassandra:java-driver-bom,org.apache.commons:commons-compress,org.apache.commons:commons-lang3,org.apache.groovy:groovy-bom,org.apache.logging.log4j:log4j-bom,org.apache.pulsar:pulsar-bom,org.apache.qpid:protonj2,org.apache.qpid:protonj2-client,org.assertj:assertj-bom,org.eclipse.jetty.ee11:jetty-ee11-bom,org.eclipse.jetty:jetty-bom,org.glassfish.jersey:jersey-bom,org.infinispan:infinispan-bom,org.jetbrains.kotlin:kotlin-bom,org.jetbrains.kotlinx:kotlinx-coroutines-bom,org.jetbrains.kotlinx:kotlinx-serialization-bom,org.jetbrains:annotations,org.jooq:jooq-bom,org.jspecify:jspecify,org.junit:junit-bom,org.mockito:mockito-bom,org.mongodb:mongodb-driver-bom,org.neo4j.driver:neo4j-java-driver-bom,org.rnorth.duct-tape:duct-tape,org.seleniumhq.selenium:selenium-bom,org.slf4j:slf4j-api,org.springframework.amqp:spring-amqp,org.springframework.amqp:spring-amqp-bom,org.springframework.amqp:spring-amqp-client,org.springframework.batch:spring-batch-bom,org.springframework.data:spring-data-bom,org.springframework.integration:spring-integration-bom,org.springframework.pulsar:spring-pulsar-bom,org.springframework.restdocs:spring-restdocs-bom,org.springframework.security:spring-security-bom,org.springframework.session:spring-session-bom,org.springframework.ws:spring-ws-bom,org.springframework:spring-aop,org.springframework:spring-beans,org.springframework:spring-context,org.springframework:spring-core,org.springframework:spring-expression,org.springframework:spring-framework-bom,org.springframework:spring-messaging,org.springframework:spring-tx,org.testcontainers:testcontainers,org.testcontainers:testcontainers-activemq,org.testcontainers:testcontainers-bom,org.testcontainers:testcontainers-rabbitmq,tools.jackson.core:jackson-core,tools.jackson.core:jackson-databind,tools.jackson:jackson-bom",
-    "compileDependencies" : "com.fasterxml.jackson.core:jackson-annotations,com.fasterxml.jackson:jackson-bom,com.github.docker-java:docker-java-api,com.github.docker-java:docker-java-transport,com.github.docker-java:docker-java-transport-zerodep,com.google.protobuf:protobuf-bom,com.querydsl:querydsl-bom,commons-codec:commons-codec,commons-io:commons-io,commons-logging:commons-logging,io.grpc:grpc-bom,io.micrometer:micrometer-bom,io.micrometer:micrometer-commons,io.micrometer:micrometer-observation,io.micrometer:micrometer-tracing-bom,io.netty:netty-bom,io.netty:netty-buffer,io.netty:netty-codec-base,io.netty:netty-codec-compression,io.netty:netty-codec-http,io.netty:netty-common,io.netty:netty-handler,io.netty:netty-resolver,io.netty:netty-transport,io.netty:netty-transport-classes-epoll,io.netty:netty-transport-classes-kqueue,io.netty:netty-transport-native-epoll,io.netty:netty-transport-native-kqueue,io.netty:netty-transport-native-unix-common,io.opentelemetry:opentelemetry-bom,io.projectreactor:reactor-bom,io.prometheus:prometheus-metrics-bom,io.prometheus:simpleclient_bom,io.rsocket:rsocket-bom,io.zipkin.brave:brave-bom,io.zipkin.reporter2:zipkin-reporter-bom,net.java.dev.jna:jna,org.apache.activemq:activemq-bom,org.apache.artemis:artemis-bom,org.apache.cassandra:java-driver-bom,org.apache.commons:commons-compress,org.apache.commons:commons-lang3,org.apache.groovy:groovy-bom,org.apache.logging.log4j:log4j-bom,org.apache.pulsar:pulsar-bom,org.apache.qpid:protonj2,org.apache.qpid:protonj2-client,org.assertj:assertj-bom,org.eclipse.jetty.ee11:jetty-ee11-bom,org.eclipse.jetty:jetty-bom,org.glassfish.jersey:jersey-bom,org.infinispan:infinispan-bom,org.jetbrains.kotlin:kotlin-bom,org.jetbrains.kotlinx:kotlinx-coroutines-bom,org.jetbrains.kotlinx:kotlinx-serialization-bom,org.jetbrains:annotations,org.jooq:jooq-bom,org.jspecify:jspecify,org.junit:junit-bom,org.mockito:mockito-bom,org.mongodb:mongodb-driver-bom,org.neo4j.driver:neo4j-java-driver-bom,org.rnorth.duct-tape:duct-tape,org.seleniumhq.selenium:selenium-bom,org.slf4j:slf4j-api,org.springframework.amqp:spring-amqp,org.springframework.amqp:spring-amqp-bom,org.springframework.amqp:spring-amqp-client,org.springframework.batch:spring-batch-bom,org.springframework.data:spring-data-bom,org.springframework.integration:spring-integration-bom,org.springframework.pulsar:spring-pulsar-bom,org.springframework.restdocs:spring-restdocs-bom,org.springframework.security:spring-security-bom,org.springframework.session:spring-session-bom,org.springframework.ws:spring-ws-bom,org.springframework:spring-aop,org.springframework:spring-beans,org.springframework:spring-context,org.springframework:spring-core,org.springframework:spring-expression,org.springframework:spring-framework-bom,org.springframework:spring-messaging,org.springframework:spring-tx,org.testcontainers:testcontainers,org.testcontainers:testcontainers-activemq,org.testcontainers:testcontainers-bom,org.testcontainers:testcontainers-rabbitmq,tools.jackson.core:jackson-core,tools.jackson.core:jackson-databind,tools.jackson:jackson-bom"
+    "runtimeDependencies" : "com.fasterxml.jackson.core:jackson-annotations,com.fasterxml.jackson:jackson-bom,com.github.docker-java:docker-java-api,com.github.docker-java:docker-java-transport,com.github.docker-java:docker-java-transport-zerodep,com.google.protobuf:protobuf-bom,com.querydsl:querydsl-bom,commons-codec:commons-codec,commons-io:commons-io,commons-logging:commons-logging,io.grpc:grpc-bom,io.micrometer:micrometer-bom,io.micrometer:micrometer-commons,io.micrometer:micrometer-observation,io.micrometer:micrometer-tracing-bom,io.netty:netty-bom,io.netty:netty-buffer,io.netty:netty-codec-base,io.netty:netty-codec-compression,io.netty:netty-codec-http,io.netty:netty-common,io.netty:netty-handler,io.netty:netty-resolver,io.netty:netty-transport,io.netty:netty-transport-classes-epoll,io.netty:netty-transport-classes-kqueue,io.netty:netty-transport-native-epoll,io.netty:netty-transport-native-kqueue,io.netty:netty-transport-native-unix-common,io.opentelemetry:opentelemetry-bom,io.projectreactor:reactor-bom,io.prometheus:prometheus-metrics-bom,io.prometheus:simpleclient_bom,io.rsocket:rsocket-bom,io.zipkin.brave:brave-bom,io.zipkin.reporter2:zipkin-reporter-bom,net.java.dev.jna:jna,org.apache.activemq:activemq-bom,org.apache.artemis:artemis-bom,org.apache.cassandra:java-driver-bom,org.apache.commons:commons-compress,org.apache.commons:commons-lang3,org.apache.groovy:groovy-bom,org.apache.logging.log4j:log4j-bom,org.apache.pulsar:pulsar-bom,org.apache.qpid:protonj2,org.apache.qpid:protonj2-client,org.assertj:assertj-bom,org.eclipse.jetty.ee11:jetty-ee11-bom,org.eclipse.jetty:jetty-bom,org.glassfish.jersey:jersey-bom,org.infinispan:infinispan-bom,org.jetbrains.kotlin:kotlin-bom,org.jetbrains.kotlinx:kotlinx-coroutines-bom,org.jetbrains.kotlinx:kotlinx-serialization-bom,org.jetbrains:annotations,org.jooq:jooq-bom,org.jspecify:jspecify,org.junit:junit-bom,org.mockito:mockito-bom,org.mongodb:mongodb-driver-bom,org.neo4j.driver:neo4j-java-driver-bom,org.rnorth.duct-tape:duct-tape,org.seleniumhq.selenium:selenium-bom,org.slf4j:slf4j-api,org.springframework.amqp:spring-amqp,org.springframework.amqp:spring-amqp-bom,org.springframework.amqp:spring-amqp-client,org.springframework.batch:spring-batch-bom,org.springframework.boot:spring-boot-autoconfigure,org.springframework.boot:spring-boot-build,org.springframework.boot:spring-boot-dependencies,org.springframework.boot:spring-boot-docker-compose,org.springframework.boot:spring-boot-internal-dependencies,org.springframework.boot:spring-boot-jackson,org.springframework.boot:spring-boot-persistence,org.springframework.boot:spring-boot-testcontainers,org.springframework.boot:spring-boot-transaction,org.springframework.data:spring-data-bom,org.springframework.integration:spring-integration-bom,org.springframework.pulsar:spring-pulsar-bom,org.springframework.restdocs:spring-restdocs-bom,org.springframework.security:spring-security-bom,org.springframework.session:spring-session-bom,org.springframework.ws:spring-ws-bom,org.springframework:spring-aop,org.springframework:spring-beans,org.springframework:spring-context,org.springframework:spring-core,org.springframework:spring-expression,org.springframework:spring-framework-bom,org.springframework:spring-messaging,org.springframework:spring-tx,org.testcontainers:testcontainers,org.testcontainers:testcontainers-activemq,org.testcontainers:testcontainers-bom,org.testcontainers:testcontainers-rabbitmq,tools.jackson.core:jackson-core,tools.jackson.core:jackson-databind,tools.jackson:jackson-bom",
+    "compileDependencies" : "com.fasterxml.jackson.core:jackson-annotations,com.fasterxml.jackson:jackson-bom,com.github.docker-java:docker-java-api,com.github.docker-java:docker-java-transport,com.github.docker-java:docker-java-transport-zerodep,com.google.protobuf:protobuf-bom,com.querydsl:querydsl-bom,commons-codec:commons-codec,commons-io:commons-io,commons-logging:commons-logging,io.grpc:grpc-bom,io.micrometer:micrometer-bom,io.micrometer:micrometer-commons,io.micrometer:micrometer-observation,io.micrometer:micrometer-tracing-bom,io.netty:netty-bom,io.netty:netty-buffer,io.netty:netty-codec-base,io.netty:netty-codec-compression,io.netty:netty-codec-http,io.netty:netty-common,io.netty:netty-handler,io.netty:netty-resolver,io.netty:netty-transport,io.netty:netty-transport-classes-epoll,io.netty:netty-transport-classes-kqueue,io.netty:netty-transport-native-epoll,io.netty:netty-transport-native-kqueue,io.netty:netty-transport-native-unix-common,io.opentelemetry:opentelemetry-bom,io.projectreactor:reactor-bom,io.prometheus:prometheus-metrics-bom,io.prometheus:simpleclient_bom,io.rsocket:rsocket-bom,io.zipkin.brave:brave-bom,io.zipkin.reporter2:zipkin-reporter-bom,net.java.dev.jna:jna,org.apache.activemq:activemq-bom,org.apache.artemis:artemis-bom,org.apache.cassandra:java-driver-bom,org.apache.commons:commons-compress,org.apache.commons:commons-lang3,org.apache.groovy:groovy-bom,org.apache.logging.log4j:log4j-bom,org.apache.pulsar:pulsar-bom,org.apache.qpid:protonj2,org.apache.qpid:protonj2-client,org.assertj:assertj-bom,org.eclipse.jetty.ee11:jetty-ee11-bom,org.eclipse.jetty:jetty-bom,org.glassfish.jersey:jersey-bom,org.infinispan:infinispan-bom,org.jetbrains.kotlin:kotlin-bom,org.jetbrains.kotlinx:kotlinx-coroutines-bom,org.jetbrains.kotlinx:kotlinx-serialization-bom,org.jetbrains:annotations,org.jooq:jooq-bom,org.jspecify:jspecify,org.junit:junit-bom,org.mockito:mockito-bom,org.mongodb:mongodb-driver-bom,org.neo4j.driver:neo4j-java-driver-bom,org.rnorth.duct-tape:duct-tape,org.seleniumhq.selenium:selenium-bom,org.slf4j:slf4j-api,org.springframework.amqp:spring-amqp,org.springframework.amqp:spring-amqp-bom,org.springframework.amqp:spring-amqp-client,org.springframework.batch:spring-batch-bom,org.springframework.boot:spring-boot-autoconfigure,org.springframework.boot:spring-boot-build,org.springframework.boot:spring-boot-dependencies,org.springframework.boot:spring-boot-docker-compose,org.springframework.boot:spring-boot-internal-dependencies,org.springframework.boot:spring-boot-jackson,org.springframework.boot:spring-boot-persistence,org.springframework.boot:spring-boot-testcontainers,org.springframework.boot:spring-boot-transaction,org.springframework.data:spring-data-bom,org.springframework.integration:spring-integration-bom,org.springframework.pulsar:spring-pulsar-bom,org.springframework.restdocs:spring-restdocs-bom,org.springframework.security:spring-security-bom,org.springframework.session:spring-session-bom,org.springframework.ws:spring-ws-bom,org.springframework:spring-aop,org.springframework:spring-beans,org.springframework:spring-context,org.springframework:spring-core,org.springframework:spring-expression,org.springframework:spring-framework-bom,org.springframework:spring-messaging,org.springframework:spring-tx,org.testcontainers:testcontainers,org.testcontainers:testcontainers-activemq,org.testcontainers:testcontainers-bom,org.testcontainers:testcontainers-rabbitmq,tools.jackson.core:jackson-core,tools.jackson.core:jackson-databind,tools.jackson:jackson-bom"
+  }, {
+    "id" : "org.springframework:spring-core",
+    "isLibrary" : false,
+    "runtimeDependencies" : "",
+    "compileDependencies" : ""
   }, {
     "id" : "commons-logging:commons-logging",
     "isLibrary" : false,
@@ -18,11 +23,6 @@
     "compileDependencies" : ""
   }, {
     "id" : "org.jspecify:jspecify",
-    "isLibrary" : false,
-    "runtimeDependencies" : "",
-    "compileDependencies" : ""
-  }, {
-    "id" : "org.springframework:spring-core",
     "isLibrary" : false,
     "runtimeDependencies" : "",
     "compileDependencies" : ""
@@ -148,6 +148,21 @@
     "compileDependencies" : ""
   }, {
     "id" : "org.springframework.amqp:spring-amqp",
+    "isLibrary" : false,
+    "runtimeDependencies" : "",
+    "compileDependencies" : ""
+  }, {
+    "id" : "org.springframework.boot:spring-boot-internal-dependencies",
+    "isLibrary" : false,
+    "runtimeDependencies" : "",
+    "compileDependencies" : ""
+  }, {
+    "id" : "org.springframework.boot:spring-boot-dependencies",
+    "isLibrary" : false,
+    "runtimeDependencies" : "",
+    "compileDependencies" : ""
+  }, {
+    "id" : "org.apache.activemq:activemq-bom",
     "isLibrary" : false,
     "runtimeDependencies" : "",
     "compileDependencies" : ""
@@ -377,12 +392,37 @@
     "runtimeDependencies" : "",
     "compileDependencies" : ""
   }, {
-    "id" : "org.apache.activemq:activemq-bom",
+    "id" : "org.springframework.boot:spring-boot-transaction",
+    "isLibrary" : false,
+    "runtimeDependencies" : "",
+    "compileDependencies" : ""
+  }, {
+    "id" : "org.springframework.boot:spring-boot-persistence",
     "isLibrary" : false,
     "runtimeDependencies" : "",
     "compileDependencies" : ""
   }, {
     "id" : "org.springframework:spring-tx",
+    "isLibrary" : false,
+    "runtimeDependencies" : "",
+    "compileDependencies" : ""
+  }, {
+    "id" : "org.springframework.boot:spring-boot-autoconfigure",
+    "isLibrary" : false,
+    "runtimeDependencies" : "",
+    "compileDependencies" : ""
+  }, {
+    "id" : "org.springframework.boot:spring-boot-docker-compose",
+    "isLibrary" : false,
+    "runtimeDependencies" : "",
+    "compileDependencies" : ""
+  }, {
+    "id" : "org.springframework.boot:spring-boot-jackson",
+    "isLibrary" : false,
+    "runtimeDependencies" : "",
+    "compileDependencies" : ""
+  }, {
+    "id" : "tools.jackson.core:jackson-databind",
     "isLibrary" : false,
     "runtimeDependencies" : "",
     "compileDependencies" : ""
@@ -393,6 +433,16 @@
     "compileDependencies" : ""
   }, {
     "id" : "tools.jackson.core:jackson-core",
+    "isLibrary" : false,
+    "runtimeDependencies" : "",
+    "compileDependencies" : ""
+  }, {
+    "id" : "org.springframework.boot:spring-boot-testcontainers",
+    "isLibrary" : false,
+    "runtimeDependencies" : "",
+    "compileDependencies" : ""
+  }, {
+    "id" : "org.testcontainers:testcontainers",
     "isLibrary" : false,
     "runtimeDependencies" : "",
     "compileDependencies" : ""
@@ -452,11 +502,6 @@
     "runtimeDependencies" : "",
     "compileDependencies" : ""
   }, {
-    "id" : "org.testcontainers:testcontainers",
-    "isLibrary" : false,
-    "runtimeDependencies" : "",
-    "compileDependencies" : ""
-  }, {
     "id" : "org.testcontainers:testcontainers-rabbitmq",
     "isLibrary" : false,
     "runtimeDependencies" : "",
@@ -464,10 +509,25 @@
   }, {
     "id" : "org.springframework.boot:spring-boot-data-jdbc",
     "isLibrary" : false,
-    "runtimeDependencies" : "com.fasterxml.jackson:jackson-bom,com.google.protobuf:protobuf-bom,com.querydsl:querydsl-bom,commons-logging:commons-logging,io.grpc:grpc-bom,io.micrometer:micrometer-bom,io.micrometer:micrometer-commons,io.micrometer:micrometer-observation,io.micrometer:micrometer-tracing-bom,io.netty:netty-bom,io.opentelemetry:opentelemetry-bom,io.projectreactor:reactor-bom,io.prometheus:prometheus-metrics-bom,io.prometheus:simpleclient_bom,io.rsocket:rsocket-bom,io.zipkin.brave:brave-bom,io.zipkin.reporter2:zipkin-reporter-bom,org.apache.activemq:activemq-bom,org.apache.artemis:artemis-bom,org.apache.cassandra:java-driver-bom,org.apache.groovy:groovy-bom,org.apache.logging.log4j:log4j-bom,org.apache.pulsar:pulsar-bom,org.assertj:assertj-bom,org.eclipse.jetty.ee11:jetty-ee11-bom,org.eclipse.jetty:jetty-bom,org.glassfish.jersey:jersey-bom,org.infinispan:infinispan-bom,org.jetbrains.kotlin:kotlin-bom,org.jetbrains.kotlinx:kotlinx-coroutines-bom,org.jetbrains.kotlinx:kotlinx-serialization-bom,org.jooq:jooq-bom,org.jspecify:jspecify,org.junit:junit-bom,org.mockito:mockito-bom,org.mongodb:mongodb-driver-bom,org.neo4j.driver:neo4j-java-driver-bom,org.seleniumhq.selenium:selenium-bom,org.slf4j:slf4j-api,org.springframework.amqp:spring-amqp-bom,org.springframework.batch:spring-batch-bom,org.springframework.data:spring-data-bom,org.springframework.data:spring-data-commons,org.springframework.data:spring-data-jdbc,org.springframework.data:spring-data-relational,org.springframework.integration:spring-integration-bom,org.springframework.pulsar:spring-pulsar-bom,org.springframework.restdocs:spring-restdocs-bom,org.springframework.security:spring-security-bom,org.springframework.session:spring-session-bom,org.springframework.ws:spring-ws-bom,org.springframework:spring-aop,org.springframework:spring-beans,org.springframework:spring-context,org.springframework:spring-core,org.springframework:spring-expression,org.springframework:spring-framework-bom,org.springframework:spring-jdbc,org.springframework:spring-tx,org.testcontainers:testcontainers-bom,tools.jackson:jackson-bom",
-    "compileDependencies" : "com.fasterxml.jackson:jackson-bom,com.google.protobuf:protobuf-bom,com.querydsl:querydsl-bom,commons-logging:commons-logging,io.grpc:grpc-bom,io.micrometer:micrometer-bom,io.micrometer:micrometer-commons,io.micrometer:micrometer-observation,io.micrometer:micrometer-tracing-bom,io.netty:netty-bom,io.opentelemetry:opentelemetry-bom,io.projectreactor:reactor-bom,io.prometheus:prometheus-metrics-bom,io.prometheus:simpleclient_bom,io.rsocket:rsocket-bom,io.zipkin.brave:brave-bom,io.zipkin.reporter2:zipkin-reporter-bom,org.apache.activemq:activemq-bom,org.apache.artemis:artemis-bom,org.apache.cassandra:java-driver-bom,org.apache.groovy:groovy-bom,org.apache.logging.log4j:log4j-bom,org.apache.pulsar:pulsar-bom,org.assertj:assertj-bom,org.eclipse.jetty.ee11:jetty-ee11-bom,org.eclipse.jetty:jetty-bom,org.glassfish.jersey:jersey-bom,org.infinispan:infinispan-bom,org.jetbrains.kotlin:kotlin-bom,org.jetbrains.kotlinx:kotlinx-coroutines-bom,org.jetbrains.kotlinx:kotlinx-serialization-bom,org.jooq:jooq-bom,org.jspecify:jspecify,org.junit:junit-bom,org.mockito:mockito-bom,org.mongodb:mongodb-driver-bom,org.neo4j.driver:neo4j-java-driver-bom,org.seleniumhq.selenium:selenium-bom,org.slf4j:slf4j-api,org.springframework.amqp:spring-amqp-bom,org.springframework.batch:spring-batch-bom,org.springframework.data:spring-data-bom,org.springframework.data:spring-data-commons,org.springframework.data:spring-data-jdbc,org.springframework.data:spring-data-relational,org.springframework.integration:spring-integration-bom,org.springframework.pulsar:spring-pulsar-bom,org.springframework.restdocs:spring-restdocs-bom,org.springframework.security:spring-security-bom,org.springframework.session:spring-session-bom,org.springframework.ws:spring-ws-bom,org.springframework:spring-aop,org.springframework:spring-beans,org.springframework:spring-context,org.springframework:spring-core,org.springframework:spring-expression,org.springframework:spring-framework-bom,org.springframework:spring-jdbc,org.springframework:spring-tx,org.testcontainers:testcontainers-bom,tools.jackson:jackson-bom"
+    "runtimeDependencies" : "com.fasterxml.jackson:jackson-bom,com.google.protobuf:protobuf-bom,com.querydsl:querydsl-bom,commons-logging:commons-logging,io.grpc:grpc-bom,io.micrometer:micrometer-bom,io.micrometer:micrometer-commons,io.micrometer:micrometer-observation,io.micrometer:micrometer-tracing-bom,io.netty:netty-bom,io.opentelemetry:opentelemetry-bom,io.projectreactor:reactor-bom,io.prometheus:prometheus-metrics-bom,io.prometheus:simpleclient_bom,io.rsocket:rsocket-bom,io.zipkin.brave:brave-bom,io.zipkin.reporter2:zipkin-reporter-bom,org.apache.activemq:activemq-bom,org.apache.artemis:artemis-bom,org.apache.cassandra:java-driver-bom,org.apache.groovy:groovy-bom,org.apache.logging.log4j:log4j-bom,org.apache.pulsar:pulsar-bom,org.assertj:assertj-bom,org.eclipse.jetty.ee11:jetty-ee11-bom,org.eclipse.jetty:jetty-bom,org.glassfish.jersey:jersey-bom,org.infinispan:infinispan-bom,org.jetbrains.kotlin:kotlin-bom,org.jetbrains.kotlinx:kotlinx-coroutines-bom,org.jetbrains.kotlinx:kotlinx-serialization-bom,org.jooq:jooq-bom,org.jspecify:jspecify,org.junit:junit-bom,org.mockito:mockito-bom,org.mongodb:mongodb-driver-bom,org.neo4j.driver:neo4j-java-driver-bom,org.seleniumhq.selenium:selenium-bom,org.slf4j:slf4j-api,org.springframework.amqp:spring-amqp-bom,org.springframework.batch:spring-batch-bom,org.springframework.boot:spring-boot-autoconfigure,org.springframework.boot:spring-boot-build,org.springframework.boot:spring-boot-data-commons,org.springframework.boot:spring-boot-dependencies,org.springframework.boot:spring-boot-internal-dependencies,org.springframework.boot:spring-boot-jdbc,org.springframework.boot:spring-boot-persistence,org.springframework.boot:spring-boot-sql,org.springframework.boot:spring-boot-transaction,org.springframework.data:spring-data-bom,org.springframework.data:spring-data-commons,org.springframework.data:spring-data-jdbc,org.springframework.data:spring-data-relational,org.springframework.integration:spring-integration-bom,org.springframework.pulsar:spring-pulsar-bom,org.springframework.restdocs:spring-restdocs-bom,org.springframework.security:spring-security-bom,org.springframework.session:spring-session-bom,org.springframework.ws:spring-ws-bom,org.springframework:spring-aop,org.springframework:spring-beans,org.springframework:spring-context,org.springframework:spring-core,org.springframework:spring-expression,org.springframework:spring-framework-bom,org.springframework:spring-jdbc,org.springframework:spring-tx,org.testcontainers:testcontainers-bom,tools.jackson:jackson-bom",
+    "compileDependencies" : "com.fasterxml.jackson:jackson-bom,com.google.protobuf:protobuf-bom,com.querydsl:querydsl-bom,commons-logging:commons-logging,io.grpc:grpc-bom,io.micrometer:micrometer-bom,io.micrometer:micrometer-commons,io.micrometer:micrometer-observation,io.micrometer:micrometer-tracing-bom,io.netty:netty-bom,io.opentelemetry:opentelemetry-bom,io.projectreactor:reactor-bom,io.prometheus:prometheus-metrics-bom,io.prometheus:simpleclient_bom,io.rsocket:rsocket-bom,io.zipkin.brave:brave-bom,io.zipkin.reporter2:zipkin-reporter-bom,org.apache.activemq:activemq-bom,org.apache.artemis:artemis-bom,org.apache.cassandra:java-driver-bom,org.apache.groovy:groovy-bom,org.apache.logging.log4j:log4j-bom,org.apache.pulsar:pulsar-bom,org.assertj:assertj-bom,org.eclipse.jetty.ee11:jetty-ee11-bom,org.eclipse.jetty:jetty-bom,org.glassfish.jersey:jersey-bom,org.infinispan:infinispan-bom,org.jetbrains.kotlin:kotlin-bom,org.jetbrains.kotlinx:kotlinx-coroutines-bom,org.jetbrains.kotlinx:kotlinx-serialization-bom,org.jooq:jooq-bom,org.jspecify:jspecify,org.junit:junit-bom,org.mockito:mockito-bom,org.mongodb:mongodb-driver-bom,org.neo4j.driver:neo4j-java-driver-bom,org.seleniumhq.selenium:selenium-bom,org.slf4j:slf4j-api,org.springframework.amqp:spring-amqp-bom,org.springframework.batch:spring-batch-bom,org.springframework.boot:spring-boot-autoconfigure,org.springframework.boot:spring-boot-build,org.springframework.boot:spring-boot-data-commons,org.springframework.boot:spring-boot-dependencies,org.springframework.boot:spring-boot-internal-dependencies,org.springframework.boot:spring-boot-jdbc,org.springframework.boot:spring-boot-persistence,org.springframework.boot:spring-boot-sql,org.springframework.boot:spring-boot-transaction,org.springframework.data:spring-data-bom,org.springframework.data:spring-data-commons,org.springframework.data:spring-data-jdbc,org.springframework.data:spring-data-relational,org.springframework.integration:spring-integration-bom,org.springframework.pulsar:spring-pulsar-bom,org.springframework.restdocs:spring-restdocs-bom,org.springframework.security:spring-security-bom,org.springframework.session:spring-session-bom,org.springframework.ws:spring-ws-bom,org.springframework:spring-aop,org.springframework:spring-beans,org.springframework:spring-context,org.springframework:spring-core,org.springframework:spring-expression,org.springframework:spring-framework-bom,org.springframework:spring-jdbc,org.springframework:spring-tx,org.testcontainers:testcontainers-bom,tools.jackson:jackson-bom"
+  }, {
+    "id" : "org.springframework.boot:spring-boot-data-commons",
+    "isLibrary" : false,
+    "runtimeDependencies" : "",
+    "compileDependencies" : ""
   }, {
     "id" : "org.springframework.data:spring-data-commons",
+    "isLibrary" : false,
+    "runtimeDependencies" : "",
+    "compileDependencies" : ""
+  }, {
+    "id" : "org.springframework.boot:spring-boot-jdbc",
+    "isLibrary" : false,
+    "runtimeDependencies" : "",
+    "compileDependencies" : ""
+  }, {
+    "id" : "org.springframework.boot:spring-boot-sql",
     "isLibrary" : false,
     "runtimeDependencies" : "",
     "compileDependencies" : ""
@@ -488,10 +548,19 @@
     "compileDependencies" : ""
   } ],
   "edges" : [ {
-    "source" : "commons-logging:commons-logging",
-    "target" : "org.jspecify:jspecify"
+    "source" : "org.springframework.boot:spring-boot-amqp",
+    "target" : "org.springframework.boot:spring-boot-build"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-build",
+    "target" : "org.springframework:spring-core"
   }, {
     "source" : "org.springframework:spring-core",
+    "target" : "commons-logging:commons-logging"
+  }, {
+    "source" : "org.springframework:spring-core",
+    "target" : "org.jspecify:jspecify"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-build",
     "target" : "org.springframework:spring-context"
   }, {
     "source" : "org.springframework:spring-context",
@@ -722,157 +791,220 @@
     "source" : "org.springframework.amqp:spring-amqp-client",
     "target" : "org.springframework:spring-messaging"
   }, {
-    "source" : "org.apache.artemis:artemis-bom",
-    "target" : "org.assertj:assertj-bom"
+    "source" : "org.springframework.boot:spring-boot-amqp",
+    "target" : "org.springframework.boot:spring-boot-internal-dependencies"
   }, {
-    "source" : "org.apache.artemis:artemis-bom",
-    "target" : "io.zipkin.reporter2:zipkin-reporter-bom"
+    "source" : "org.springframework.boot:spring-boot-internal-dependencies",
+    "target" : "org.springframework.boot:spring-boot-dependencies"
   }, {
-    "source" : "org.apache.artemis:artemis-bom",
-    "target" : "io.zipkin.brave:brave-bom"
-  }, {
-    "source" : "org.apache.artemis:artemis-bom",
-    "target" : "org.apache.cassandra:java-driver-bom"
-  }, {
-    "source" : "org.apache.artemis:artemis-bom",
-    "target" : "org.apache.groovy:groovy-bom"
-  }, {
-    "source" : "org.apache.artemis:artemis-bom",
-    "target" : "io.grpc:grpc-bom"
-  }, {
-    "source" : "org.apache.artemis:artemis-bom",
-    "target" : "org.infinispan:infinispan-bom"
-  }, {
-    "source" : "org.apache.artemis:artemis-bom",
-    "target" : "com.fasterxml.jackson:jackson-bom"
-  }, {
-    "source" : "org.apache.artemis:artemis-bom",
-    "target" : "tools.jackson:jackson-bom"
-  }, {
-    "source" : "org.apache.artemis:artemis-bom",
-    "target" : "org.glassfish.jersey:jersey-bom"
-  }, {
-    "source" : "org.apache.artemis:artemis-bom",
-    "target" : "org.eclipse.jetty.ee11:jetty-ee11-bom"
-  }, {
-    "source" : "org.apache.artemis:artemis-bom",
-    "target" : "org.eclipse.jetty:jetty-bom"
-  }, {
-    "source" : "org.apache.artemis:artemis-bom",
-    "target" : "org.jooq:jooq-bom"
-  }, {
-    "source" : "org.apache.artemis:artemis-bom",
-    "target" : "org.junit:junit-bom"
-  }, {
-    "source" : "org.apache.artemis:artemis-bom",
-    "target" : "org.jetbrains.kotlin:kotlin-bom"
-  }, {
-    "source" : "org.apache.artemis:artemis-bom",
-    "target" : "org.jetbrains.kotlinx:kotlinx-coroutines-bom"
-  }, {
-    "source" : "org.apache.artemis:artemis-bom",
-    "target" : "org.jetbrains.kotlinx:kotlinx-serialization-bom"
-  }, {
-    "source" : "org.apache.artemis:artemis-bom",
-    "target" : "org.apache.logging.log4j:log4j-bom"
-  }, {
-    "source" : "org.apache.artemis:artemis-bom",
-    "target" : "io.micrometer:micrometer-bom"
-  }, {
-    "source" : "org.apache.artemis:artemis-bom",
-    "target" : "io.micrometer:micrometer-tracing-bom"
-  }, {
-    "source" : "org.apache.artemis:artemis-bom",
-    "target" : "org.mockito:mockito-bom"
-  }, {
-    "source" : "org.apache.artemis:artemis-bom",
-    "target" : "org.mongodb:mongodb-driver-bom"
-  }, {
-    "source" : "org.apache.artemis:artemis-bom",
-    "target" : "org.neo4j.driver:neo4j-java-driver-bom"
-  }, {
-    "source" : "org.apache.artemis:artemis-bom",
-    "target" : "io.netty:netty-bom"
-  }, {
-    "source" : "org.apache.artemis:artemis-bom",
-    "target" : "io.opentelemetry:opentelemetry-bom"
-  }, {
-    "source" : "org.apache.artemis:artemis-bom",
-    "target" : "io.prometheus:prometheus-metrics-bom"
-  }, {
-    "source" : "org.apache.artemis:artemis-bom",
-    "target" : "io.prometheus:simpleclient_bom"
-  }, {
-    "source" : "org.apache.artemis:artemis-bom",
-    "target" : "org.apache.pulsar:pulsar-bom"
-  }, {
-    "source" : "org.apache.artemis:artemis-bom",
-    "target" : "com.google.protobuf:protobuf-bom"
-  }, {
-    "source" : "org.apache.artemis:artemis-bom",
-    "target" : "com.querydsl:querydsl-bom"
-  }, {
-    "source" : "org.apache.artemis:artemis-bom",
-    "target" : "io.projectreactor:reactor-bom"
-  }, {
-    "source" : "org.apache.artemis:artemis-bom",
-    "target" : "io.rsocket:rsocket-bom"
-  }, {
-    "source" : "org.apache.artemis:artemis-bom",
-    "target" : "org.seleniumhq.selenium:selenium-bom"
-  }, {
-    "source" : "org.apache.artemis:artemis-bom",
-    "target" : "org.springframework.amqp:spring-amqp-bom"
-  }, {
-    "source" : "org.apache.artemis:artemis-bom",
-    "target" : "org.springframework.batch:spring-batch-bom"
-  }, {
-    "source" : "org.apache.artemis:artemis-bom",
-    "target" : "org.springframework.data:spring-data-bom"
-  }, {
-    "source" : "org.apache.artemis:artemis-bom",
-    "target" : "org.springframework:spring-framework-bom"
-  }, {
-    "source" : "org.apache.artemis:artemis-bom",
-    "target" : "org.springframework.integration:spring-integration-bom"
-  }, {
-    "source" : "org.apache.artemis:artemis-bom",
-    "target" : "org.springframework.pulsar:spring-pulsar-bom"
-  }, {
-    "source" : "org.apache.artemis:artemis-bom",
-    "target" : "org.springframework.restdocs:spring-restdocs-bom"
-  }, {
-    "source" : "org.apache.artemis:artemis-bom",
-    "target" : "org.springframework.security:spring-security-bom"
-  }, {
-    "source" : "org.apache.artemis:artemis-bom",
-    "target" : "org.springframework.session:spring-session-bom"
-  }, {
-    "source" : "org.apache.artemis:artemis-bom",
-    "target" : "org.springframework.ws:spring-ws-bom"
-  }, {
-    "source" : "org.apache.artemis:artemis-bom",
-    "target" : "org.testcontainers:testcontainers-bom"
-  }, {
-    "source" : "org.apache.artemis:artemis-bom",
+    "source" : "org.springframework.boot:spring-boot-dependencies",
     "target" : "org.apache.activemq:activemq-bom"
   }, {
-    "source" : "org.apache.artemis:artemis-bom",
+    "source" : "org.springframework.boot:spring-boot-dependencies",
     "target" : "org.apache.artemis:artemis-bom"
   }, {
-    "source" : "org.springframework:spring-tx",
+    "source" : "org.springframework.boot:spring-boot-dependencies",
+    "target" : "org.assertj:assertj-bom"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-dependencies",
+    "target" : "io.zipkin.reporter2:zipkin-reporter-bom"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-dependencies",
+    "target" : "io.zipkin.brave:brave-bom"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-dependencies",
+    "target" : "org.apache.cassandra:java-driver-bom"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-dependencies",
+    "target" : "org.apache.groovy:groovy-bom"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-dependencies",
+    "target" : "io.grpc:grpc-bom"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-dependencies",
+    "target" : "org.infinispan:infinispan-bom"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-dependencies",
+    "target" : "com.fasterxml.jackson:jackson-bom"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-dependencies",
+    "target" : "tools.jackson:jackson-bom"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-dependencies",
+    "target" : "org.glassfish.jersey:jersey-bom"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-dependencies",
+    "target" : "org.eclipse.jetty.ee11:jetty-ee11-bom"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-dependencies",
+    "target" : "org.eclipse.jetty:jetty-bom"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-dependencies",
+    "target" : "org.jooq:jooq-bom"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-dependencies",
+    "target" : "org.junit:junit-bom"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-dependencies",
+    "target" : "org.jetbrains.kotlin:kotlin-bom"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-dependencies",
+    "target" : "org.jetbrains.kotlinx:kotlinx-coroutines-bom"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-dependencies",
+    "target" : "org.jetbrains.kotlinx:kotlinx-serialization-bom"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-dependencies",
+    "target" : "org.apache.logging.log4j:log4j-bom"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-dependencies",
+    "target" : "io.micrometer:micrometer-bom"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-dependencies",
+    "target" : "io.micrometer:micrometer-tracing-bom"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-dependencies",
+    "target" : "org.mockito:mockito-bom"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-dependencies",
+    "target" : "org.mongodb:mongodb-driver-bom"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-dependencies",
+    "target" : "org.neo4j.driver:neo4j-java-driver-bom"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-dependencies",
+    "target" : "io.netty:netty-bom"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-dependencies",
+    "target" : "io.opentelemetry:opentelemetry-bom"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-dependencies",
+    "target" : "io.prometheus:prometheus-metrics-bom"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-dependencies",
+    "target" : "io.prometheus:simpleclient_bom"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-dependencies",
+    "target" : "org.apache.pulsar:pulsar-bom"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-dependencies",
+    "target" : "com.google.protobuf:protobuf-bom"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-dependencies",
+    "target" : "com.querydsl:querydsl-bom"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-dependencies",
+    "target" : "io.projectreactor:reactor-bom"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-dependencies",
+    "target" : "io.rsocket:rsocket-bom"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-dependencies",
+    "target" : "org.seleniumhq.selenium:selenium-bom"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-dependencies",
+    "target" : "org.springframework.amqp:spring-amqp-bom"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-dependencies",
+    "target" : "org.springframework.batch:spring-batch-bom"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-dependencies",
+    "target" : "org.springframework.data:spring-data-bom"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-dependencies",
+    "target" : "org.springframework:spring-framework-bom"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-dependencies",
+    "target" : "org.springframework.integration:spring-integration-bom"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-dependencies",
+    "target" : "org.springframework.pulsar:spring-pulsar-bom"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-dependencies",
+    "target" : "org.springframework.restdocs:spring-restdocs-bom"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-dependencies",
+    "target" : "org.springframework.security:spring-security-bom"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-dependencies",
+    "target" : "org.springframework.session:spring-session-bom"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-dependencies",
+    "target" : "org.springframework.ws:spring-ws-bom"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-dependencies",
+    "target" : "org.testcontainers:testcontainers-bom"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-amqp",
+    "target" : "org.springframework.boot:spring-boot-transaction"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-transaction",
+    "target" : "org.springframework.boot:spring-boot-build"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-transaction",
+    "target" : "org.springframework.boot:spring-boot-persistence"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-persistence",
+    "target" : "org.springframework.boot:spring-boot-build"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-persistence",
     "target" : "org.springframework:spring-tx"
   }, {
-    "source" : "com.fasterxml.jackson.core:jackson-annotations",
+    "source" : "org.springframework:spring-tx",
+    "target" : "org.springframework:spring-beans"
+  }, {
+    "source" : "org.springframework:spring-tx",
+    "target" : "org.springframework:spring-core"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-transaction",
+    "target" : "org.springframework:spring-tx"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-amqp",
+    "target" : "org.springframework.boot:spring-boot-autoconfigure"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-autoconfigure",
+    "target" : "org.springframework.boot:spring-boot-build"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-amqp",
+    "target" : "org.springframework.boot:spring-boot-docker-compose"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-docker-compose",
+    "target" : "org.springframework.boot:spring-boot-autoconfigure"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-amqp",
+    "target" : "org.springframework.boot:spring-boot-jackson"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-jackson",
+    "target" : "org.springframework.boot:spring-boot-build"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-jackson",
+    "target" : "tools.jackson.core:jackson-databind"
+  }, {
+    "source" : "tools.jackson.core:jackson-databind",
+    "target" : "com.fasterxml.jackson.core:jackson-annotations"
+  }, {
+    "source" : "tools.jackson.core:jackson-databind",
     "target" : "tools.jackson.core:jackson-core"
   }, {
     "source" : "tools.jackson.core:jackson-core",
     "target" : "tools.jackson:jackson-bom"
   }, {
-    "source" : "com.fasterxml.jackson.core:jackson-annotations",
+    "source" : "tools.jackson.core:jackson-databind",
     "target" : "tools.jackson:jackson-bom"
   }, {
-    "source" : "org.slf4j:slf4j-api",
+    "source" : "org.springframework.boot:spring-boot-amqp",
+    "target" : "org.springframework.boot:spring-boot-testcontainers"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-testcontainers",
+    "target" : "org.springframework.boot:spring-boot-autoconfigure"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-testcontainers",
+    "target" : "org.testcontainers:testcontainers"
+  }, {
+    "source" : "org.testcontainers:testcontainers",
+    "target" : "org.slf4j:slf4j-api"
+  }, {
+    "source" : "org.testcontainers:testcontainers",
     "target" : "org.apache.commons:commons-compress"
   }, {
     "source" : "org.apache.commons:commons-compress",
@@ -884,13 +1016,13 @@
     "source" : "org.apache.commons:commons-compress",
     "target" : "org.apache.commons:commons-lang3"
   }, {
-    "source" : "org.slf4j:slf4j-api",
+    "source" : "org.testcontainers:testcontainers",
     "target" : "org.rnorth.duct-tape:duct-tape"
   }, {
     "source" : "org.rnorth.duct-tape:duct-tape",
     "target" : "org.jetbrains:annotations"
   }, {
-    "source" : "org.slf4j:slf4j-api",
+    "source" : "org.testcontainers:testcontainers",
     "target" : "com.github.docker-java:docker-java-api"
   }, {
     "source" : "com.github.docker-java:docker-java-api",
@@ -899,7 +1031,7 @@
     "source" : "com.github.docker-java:docker-java-api",
     "target" : "org.slf4j:slf4j-api"
   }, {
-    "source" : "org.slf4j:slf4j-api",
+    "source" : "org.testcontainers:testcontainers",
     "target" : "com.github.docker-java:docker-java-transport-zerodep"
   }, {
     "source" : "com.github.docker-java:docker-java-transport-zerodep",
@@ -923,10 +1055,19 @@
     "source" : "org.testcontainers:testcontainers-rabbitmq",
     "target" : "org.testcontainers:testcontainers"
   }, {
-    "source" : "commons-logging:commons-logging",
-    "target" : "org.springframework:spring-context"
+    "source" : "org.springframework.boot:spring-boot-docker-compose",
+    "target" : "tools.jackson.core:jackson-databind"
   }, {
-    "source" : "org.springframework:spring-core",
+    "source" : "org.springframework.boot:spring-boot-data-jdbc",
+    "target" : "org.springframework.boot:spring-boot-data-commons"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-data-commons",
+    "target" : "org.springframework.boot:spring-boot-build"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-data-commons",
+    "target" : "org.springframework.boot:spring-boot-persistence"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-data-commons",
     "target" : "org.springframework.data:spring-data-commons"
   }, {
     "source" : "org.springframework.data:spring-data-commons",
@@ -938,7 +1079,22 @@
     "source" : "org.springframework.data:spring-data-commons",
     "target" : "org.slf4j:slf4j-api"
   }, {
-    "source" : "org.springframework:spring-tx",
+    "source" : "org.springframework.boot:spring-boot-data-jdbc",
+    "target" : "org.springframework.boot:spring-boot-jdbc"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-jdbc",
+    "target" : "org.springframework.boot:spring-boot-build"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-jdbc",
+    "target" : "org.springframework.boot:spring-boot-sql"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-sql",
+    "target" : "org.springframework.boot:spring-boot-build"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-jdbc",
+    "target" : "org.springframework.boot:spring-boot-transaction"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-jdbc",
     "target" : "org.springframework:spring-jdbc"
   }, {
     "source" : "org.springframework:spring-jdbc",
@@ -994,5 +1150,11 @@
   }, {
     "source" : "org.springframework.data:spring-data-jdbc",
     "target" : "org.slf4j:slf4j-api"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-data-jdbc",
+    "target" : "org.springframework.boot:spring-boot-internal-dependencies"
+  }, {
+    "source" : "org.springframework.boot:spring-boot-data-jdbc",
+    "target" : "org.springframework.boot:spring-boot-autoconfigure"
   } ]
 }
