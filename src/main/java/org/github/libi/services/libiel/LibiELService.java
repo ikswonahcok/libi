@@ -22,6 +22,7 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Slf4j
@@ -69,7 +70,9 @@ public class LibiELService {
 
   @PostConstruct
   public void loadFunctions() {
-    readFunctions(new File("functions"));
+    Optional.of(new File("functions"))
+        .filter(File::isFile)
+        .ifPresent(this::readFunctions);
   }
 
   private void readFunctions(File file) {
