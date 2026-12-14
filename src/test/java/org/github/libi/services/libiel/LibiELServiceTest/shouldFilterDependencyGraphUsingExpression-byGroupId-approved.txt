@@ -1,4 +1,15 @@
 [
+  org.springframework.boot:build-plugin,
+  org.springframework.boot:buildpack,
+  org.springframework.boot:cli,
+  org.springframework.boot:configuration-metadata,
+  org.springframework.boot:core,
+  org.springframework.boot:documentation,
+  org.springframework.boot:integration-test,
+  org.springframework.boot:loader,
+  org.springframework.boot:module,
+  org.springframework.boot:platform,
+  org.springframework.boot:smoke-test,
   org.springframework.boot:spring-boot,
   org.springframework.boot:spring-boot-activemq,
   org.springframework.boot:spring-boot-actuator,
@@ -439,5 +450,8 @@
   org.springframework.boot:spring-boot-webservices-test,
   org.springframework.boot:spring-boot-websocket,
   org.springframework.boot:spring-boot-webtestclient,
-  org.springframework.boot:spring-boot-zipkin
+  org.springframework.boot:spring-boot-zipkin,
+  org.springframework.boot:starter,
+  org.springframework.boot:system-test,
+  org.springframework.boot:test-support
 ]

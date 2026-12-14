@@ -1,0 +1,11 @@
+[
+  org.springframework.boot:spring-boot-autoconfigure-classic,
+  org.springframework.boot:spring-boot-autoconfigure-classic-modules,
+  org.springframework.boot:spring-boot-deployment-system-tests,
+  org.springframework.boot:spring-boot-smoke-test-amqp,
+  org.springframework.boot:spring-boot-smoke-test-autoconfigure-classic,
+  org.springframework.boot:spring-boot-starter-amqp,
+  org.springframework.boot:spring-boot-starter-amqp-test,
+  org.springframework.boot:spring-boot-starter-classic,
+  org.springframework.boot:spring-boot-starter-hazelcast-test
+]

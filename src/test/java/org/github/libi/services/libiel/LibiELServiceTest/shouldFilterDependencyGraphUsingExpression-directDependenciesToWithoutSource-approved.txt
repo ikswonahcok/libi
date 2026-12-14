@@ -1,0 +1,4 @@
+[
+  org.springframework.boot:spring-boot,
+  org.springframework.boot:spring-boot-transaction
+]

@@ -83,4 +83,24 @@ public class VerticeSetOps {
     var flow = new DependencyFlow(graph);
     return new VerticeSet(flow.directIncoming(vs.getArtifacts(), a -> false));
   }
+
+  public static VerticeSet flowOutSkipSource(DependencyGraph graph, VerticeSet vs) {
+    var flow = new DependencyFlow(graph);
+    return new VerticeSet(flow.flowOutgoing(vs.getArtifacts(), a -> false, false, true));
+  }
+
+  public static VerticeSet flowInSkipSource(DependencyGraph graph, VerticeSet vs) {
+    var flow = new DependencyFlow(graph);
+    return new VerticeSet(flow.flowIncoming(vs.getArtifacts(), a -> false, false, true));
+  }
+
+  public static VerticeSet directOutSkipSource(DependencyGraph graph, VerticeSet vs) {
+    var flow = new DependencyFlow(graph);
+    return new VerticeSet(flow.flowOutgoing(vs.getArtifacts(), a -> false, false, false));
+  }
+
+  public static VerticeSet directInSkipSource(DependencyGraph graph, VerticeSet vs) {
+    var flow = new DependencyFlow(graph);
+    return new VerticeSet(flow.flowIncoming(vs.getArtifacts(), a -> false, false, false));
+  }
 }

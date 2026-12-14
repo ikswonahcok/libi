@@ -97,6 +97,22 @@ public class LibiELVSVisitor extends LibiELBaseVisitor<VerticeSet> {
         case LibiELParser.LLongArrow -> VerticeSetOps.intersect(
             VerticeSetOps.flowIn(visitorCtx.getGraph(), vertices),
             VerticeSetOps.flowOut(visitorCtx.getGraph(), vertices2));
+        case LibiELParser.PipeRArrow -> VerticeSetOps.intersect(
+            VerticeSetOps.add(vertices, vertices2),
+            VerticeSetOps.intersect(
+                VerticeSetOps.directOutSkipSource(visitorCtx.getGraph(), vertices),
+                VerticeSetOps.directIn(visitorCtx.getGraph(), vertices2)));
+        case LibiELParser.PipeLArrow -> VerticeSetOps.intersect(
+            VerticeSetOps.add(vertices, vertices2),
+            VerticeSetOps.intersect(
+                VerticeSetOps.directInSkipSource(visitorCtx.getGraph(), vertices),
+                VerticeSetOps.directOut(visitorCtx.getGraph(), vertices2)));
+        case LibiELParser.PipeRLongArrow -> VerticeSetOps.intersect(
+            VerticeSetOps.flowOutSkipSource(visitorCtx.getGraph(), vertices),
+            VerticeSetOps.flowIn(visitorCtx.getGraph(), vertices2));
+        case LibiELParser.PipeLLongArrow -> VerticeSetOps.intersect(
+            VerticeSetOps.flowInSkipSource(visitorCtx.getGraph(), vertices),
+            VerticeSetOps.flowOut(visitorCtx.getGraph(), vertices2));
         default -> vertices;
       };
     }
@@ -112,6 +128,10 @@ public class LibiELVSVisitor extends LibiELBaseVisitor<VerticeSet> {
         case LibiELParser.LArrow -> VerticeSetOps.directIn(visitorCtx.getGraph(), vertices);
         case LibiELParser.RLongArrow -> VerticeSetOps.flowOut(visitorCtx.getGraph(), vertices);
         case LibiELParser.LLongArrow -> VerticeSetOps.flowIn(visitorCtx.getGraph(), vertices);
+        case LibiELParser.PipeRArrow -> VerticeSetOps.directOutSkipSource(visitorCtx.getGraph(), vertices);
+        case LibiELParser.PipeLArrow -> VerticeSetOps.directInSkipSource(visitorCtx.getGraph(), vertices);
+        case LibiELParser.PipeRLongArrow -> VerticeSetOps.flowOutSkipSource(visitorCtx.getGraph(), vertices);
+        case LibiELParser.PipeLLongArrow -> VerticeSetOps.flowInSkipSource(visitorCtx.getGraph(), vertices);
         default -> vertices;
       };
     }

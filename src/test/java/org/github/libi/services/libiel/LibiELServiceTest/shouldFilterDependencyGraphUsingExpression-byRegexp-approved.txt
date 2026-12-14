@@ -1,0 +1,13 @@
+[
+  com.rabbitmq:amqp-client,
+  org.springframework.amqp:spring-amqp,
+  org.springframework.amqp:spring-amqp-bom,
+  org.springframework.amqp:spring-rabbit,
+  org.springframework.amqp:spring-rabbit-junit,
+  org.springframework.amqp:spring-rabbit-stream,
+  org.springframework.amqp:spring-rabbit-test,
+  org.springframework.boot:spring-boot-amqp,
+  org.springframework.boot:spring-boot-smoke-test-amqp,
+  org.springframework.boot:spring-boot-starter-amqp,
+  org.springframework.boot:spring-boot-starter-amqp-test
+]

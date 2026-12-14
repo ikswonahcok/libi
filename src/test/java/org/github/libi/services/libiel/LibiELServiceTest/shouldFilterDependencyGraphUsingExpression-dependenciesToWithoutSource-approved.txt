@@ -1,0 +1,8 @@
+[
+  org.springframework.boot:spring-boot,
+  org.springframework.boot:spring-boot-autoconfigure,
+  org.springframework.boot:spring-boot-dependencies,
+  org.springframework.boot:spring-boot-internal-dependencies,
+  org.springframework.boot:spring-boot-persistence,
+  org.springframework.boot:spring-boot-transaction
+]
