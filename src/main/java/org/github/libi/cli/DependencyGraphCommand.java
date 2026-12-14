@@ -15,6 +15,7 @@ import org.github.libi.services.extapp.ImageViewerService;
 import org.github.libi.services.libiel.LibiELService;
 import org.jgrapht.Graph;
 import org.jgrapht.graph.AsSubgraph;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.shell.core.command.CommandContext;
 import org.springframework.shell.core.command.annotation.Argument;
 import org.springframework.shell.core.command.annotation.Command;
@@ -40,6 +41,8 @@ public class DependencyGraphCommand {
   private final ImageViewerService imageViewerService;
   private final GraphVizService graphVizService;
   private final SpringShellCommandOutputService springShellCommandOutputService;
+  @Value("${spring.shell.interactive.enabled:true}")
+  private final boolean interactiveMode;
 
   @Command("Scan directories to create dependency graph")
   public void scanDir(
@@ -56,10 +59,12 @@ public class DependencyGraphCommand {
       @Argument(index = 0, description = "name of the graph") String graph, CommandContext ctx) {
     springShellCommandOutputService.runWithCommandContext(ctx, () -> {
       dependencyGraphService.loadGraph(new File("graphs/" + graph + ".json"));
-      ctx.outputWriter().printf(
-          "Loaded graph with %d artifacts.\n", dependencyGraphService.getWorkingGraph().getGraph()
-              .vertexSet()
-              .size());
+      if (interactiveMode) {
+        ctx.outputWriter().printf(
+            "Loaded graph with %d artifacts.\n", dependencyGraphService.getWorkingGraph().getGraph()
+                .vertexSet()
+                .size());
+      }
     });
   }
 
@@ -141,7 +146,9 @@ public class DependencyGraphCommand {
   public void list(
       @Argument(index = 0, description = "expression selecting artifacts") String expr, CommandContext ctx) {
     var vs = libiELService.filter(expr);
-    ctx.outputWriter().printf("Found %d artifacts:\n", vs.getArtifacts().size());
+    if (interactiveMode) {
+      ctx.outputWriter().printf("Found %d artifacts:\n", vs.getArtifacts().size());
+    }
     vs.getArtifacts().stream()
         .map(Artifact::getId)
         .sorted()
@@ -162,7 +169,11 @@ public class DependencyGraphCommand {
   public void count(
       @Argument(index = 0, description = "expression selecting artifacts") String expr, CommandContext ctx) {
     var vs = libiELService.filter(expr);
-    ctx.outputWriter().printf("Found %d artifacts\n", vs.getArtifacts().size());
+    if (interactiveMode) {
+      ctx.outputWriter().printf("Found %d artifacts\n", vs.getArtifacts().size());
+    } else {
+      ctx.outputWriter().print(vs.getArtifacts().size());
+    }
   }
 
   @Command("Topological sort")
