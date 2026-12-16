@@ -62,6 +62,10 @@ java {
     targetCompatibility = javaVersion
 }
 
+jar {
+    enabled = false
+}
+
 bootJar {
     manifest {
         attributes('Implementation-Title': project.name,

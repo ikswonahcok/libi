@@ -1,0 +1,11 @@
+#!/bin/bash
+set -euo pipefail
+
+first="$1"
+shift
+
+java -Dspring.main.banner-mode=off -Dspring.shell.interactive.enabled=false -jar build/libs/*.jar @<(cat <<EOF
+load $first
+$*
+EOF
+)

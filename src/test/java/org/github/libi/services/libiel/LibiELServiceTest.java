@@ -38,17 +38,26 @@ class LibiELServiceTest {
   @InjectMocks
   LibiELService libiELService;
 
+
   @ParameterizedTest
   @CsvSource(delimiter = ';', quoteCharacter = '\"', value = {
-      "allSpringBoot; re 'spring-boot'",
-      "activemqById; id 'org.springframework.boot:spring-boot-activemq'",
-      "amqpDirectDependencies; id 'org.springframework.boot:spring-boot-amqp' ->",
-      "dependentOn; id 'org.springframework.boot:spring-boot-amqp' <-",
+      "byRegexp; re 'amqp'",
+      "byId; id 'org.springframework.boot:spring-boot-activemq'",
+      "byGroupId; gid 'org.springframework.boot'",
+      "directDependencies; id 'org.springframework.boot:spring-boot-amqp' ->",
+      "directDependenciesWithoutSource; id 'org.springframework.boot:spring-boot-amqp' |->",
+      "directDependenciesToWithoutSource; id 'org.springframework.boot:spring-boot-amqp' |-> re 'spring-boot'",
+      "dependenciesToWithoutSource; id 'org.springframework.boot:spring-boot-amqp' |--> re 'spring-boot'",
+      "directDependentOn; id 'org.springframework.boot:spring-boot-amqp' <-",
+      "directDependentOnWithoutSource; id 'org.springframework.boot:spring-boot-amqp' |<-",
+      "dependentOnWithoutSource; id 'org.springframework.boot:spring-boot-amqp' |<--",
+      "dependenciesFrom; id 'org.springframework.boot:spring-boot-amqp' <-- re 'starter-classic'",
+      "dependenciesFromWithoutSource; id 'org.springframework.boot:spring-boot-amqp' |<-- re 'starter-classic'",
       "allRoots; roots",
-      "springBootGraphLeaves; re 'spring-boot-starter' filter leaves",
-      "isolatedAfterRemovingSpring; . - re 'spring' filter isolated",
-      "springNonSpringBoot; re 'spring' - re 'spring-boot'",
-      "commonDependenciesOfNeo4jAndRedis; (id 'org.springframework.data:spring-data-neo4j' -->) & (id 'org.springframework.data:spring-data-redis' -->)"
+      "leaves; re 'spring-boot-starter' filter leaves",
+      "isolated; . - re 'spring' filter isolated",
+      "difference; re 'spring' - re 'spring-boot'",
+      "commonDependencies; (id 'org.springframework.data:spring-data-neo4j' -->) & (id 'org.springframework.data:spring-data-redis' -->)"
   })
   void shouldFilterDependencyGraphUsingExpression(String name, String expression) {
     var result = libiELService.filter(workingGraph, expression);
@@ -57,6 +66,5 @@ class LibiELServiceTest {
         .named(name)
         .byFile(PathProviders.nextToTestInSubdirectory());
   }
-
 
 }

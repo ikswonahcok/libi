@@ -6,12 +6,15 @@
 
 package org.github.libi.services.dgraph;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 import org.jgrapht.Graph;
 import org.jgrapht.graph.AbstractBaseGraph;
 
 import java.util.HashSet;
 import java.util.stream.Collectors;
 
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class DependencyGraphOps {
 
   public static DependencyGraph findTransitiveDependencies(DependencyGraph mainDependencyGraph,

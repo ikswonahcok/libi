@@ -2,9 +2,18 @@
 
 **Libi** is a simple command line tool to analyse and visualise dependencies between projects.
 Written in Java for gradle projects, but can be extended further to use with other languages and
-build tools. It runs as interactive shell with all power inherited from spring shell library.
+build tools. It runs as interactive shell with all power inherited from spring shell library. 
+
+
+## Motivation
+
+Managing dependencies across multi-repository Java ecosystems can become difficult when artifacts are spread across separate projects and repositories. The motivation behind this tool was to build a straightforward, easy-to-use solution for inspecting and analyzing dependencies without complex setup or heavy infrastructure.
 
 ## Getting Started
+
+### Requirements
+
+- Java Development Kit (JDK) 25 or higher
 
 ### Linux
 
@@ -25,12 +34,9 @@ build tools. It runs as interactive shell with all power inherited from spring s
 
 ### `scan-dir`
 
-Unfortunately you will need it at least once. When you run it, please make a coffee, eat a pizza, go
-for a walk, and when you are back, if your laptop is not burnt, scanning should be finished. If not,
-think about watching all episodes of 'Game of Thrones' to fill in the time. But seriously, it can
-take some time depending on how many projects you have and how complicated they are (eg. with many
-subprojects). Scanning runs `gradlew dependencies` for every project/subproject to get dependency
-tree.
+Dependency analysis is a two-step process: first, you build and persist the dependency graph from your projects, and then you can run queries against it. While the initial scan may take some time depending on repository size, all subsequent graph operations are very fast. Command recursively traverses the specified directory tree to discover Gradle projects and builds their unified dependency graph. By executing Gradle tasks across multiple subprojects, dependency resolution time has been significantly reduced. Building the full dependency graph for large projects like Spring Boot now takes under one minute.
+
+Scanning runs `gradlew dependencies` for every project/subproject to get dependency tree.
 
 example 1
 
@@ -144,6 +150,21 @@ Clear all colors settings.
 
 List all colors settings.
 
+## Non-interactive mode
+
+Use the libi-cli wrapper script to execute libi commands directly from your terminal or CI/CD pipelines without entering interactive mode.
+
+```
+./libi-cli <graph-name> <command> [arguments...]
+```
+
+- First argument : Name of the target dependency graph. 
+- Subsequent arguments: The libi command and its expression/options to run on that graph.
+
+```
+./libi-cli springboot list \"id \'org.springframework.boot:spring-boot-neo4j\' \|-\>\"
+```
+
 ## LibiEL
 
 LibiEL is simple expression language dedicated to dependency graph filtering. Instead of giving full
@@ -240,6 +261,10 @@ Created diagram with 3 artifacts
 
 ![](examples/diagram8.png)
 
+### `|->` `|<-` `|-->` `|<--`
+
+In version 1.3, every arrow operator received a pipe (|) variant. This variant also resolves dependencies, but excludes the root artifacts from which the traversal originates from the results. These operators are particularly useful with the list command. In contrast, when generating diagrams, you will likely want to use the standard operators to illustrate the relationships between an artifact and its dependencies, rather than displaying the dependencies alone.
+
 ### function call
 
 Function without argument can be called without brackets. User can define own functions without
@@ -274,14 +299,19 @@ org.springframework.shell:spring-shell-starter
 
 ## Dependencies
 
-- [JGraphT](https://jgrapht.org/) is Java library providing graph-theory objects, algorithms and
-  serialization utils to many common formats. JGraphT is licensed under the terms of the Eclipse
-  Public License (EPL).
-- [ANTLR](https://www.antlr.org/) is a parser generator. ANTLR is licensed under the terms of the
-  BSD 3-clause license
-- [Spring](https://spring.io/) is a general purpose application framework for Java platform. Spring
-  is licensed under the terms of the Apache License 2.0
-- [Gradle](https://gradle.org/) is a build tool licensed under the terms of the Apache License 2.0
+### App Dependencies
+
+- [JGraphT](https://jgrapht.org/) Java library providing graph-theory objects, algorithms and
+  serialization utils to many common formats. JGraphT is licensed under the terms of the Eclipse Public License (EPL).
+- [ANTLR](https://www.antlr.org/) - Parser generator. ANTLR is licensed under the terms of the BSD 3-clause license.
+- [Spring](https://spring.io/) - General purpose application framework for Java platform. Spring is licensed under the terms of the Apache License 2.0.
+- [Gradle](https://gradle.org/) - build tool licensed under the terms of the Apache License 2.0.
+
+### Test Dependencies
+
+- [JUnit Jupiter](https://junit.org/) – Primary testing framework and execution engine used for unit and integration tests. Licensed under Eclipse Public License 2.0.
+- [Mockito](https://site.mockito.org/) – Framework used to mock dependencies in unit tests. Used to create test mocks, stub method calls, and verify interactions between components in isolated unit tests. Licensed under MIT License.
+- [ApproveJ](https://approvej.org/) - Java implementation of approval testing. Used to verify complex outputs against pre-approved baseline files. Licensed under Apache License 2.0.
 
 ## External applications
 
