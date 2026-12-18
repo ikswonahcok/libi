@@ -8,8 +8,6 @@ package org.github.libi.services.dgraph;
 
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
-import org.jgrapht.Graph;
-import org.jgrapht.graph.AbstractBaseGraph;
 
 import java.util.HashSet;
 import java.util.stream.Collectors;
@@ -17,15 +15,11 @@ import java.util.stream.Collectors;
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class DependencyGraphOps {
 
-  public static DependencyGraph findTransitiveDependencies(DependencyGraph mainDependencyGraph,
+  public static DependencyGraph findTransitiveDependencies(DependencyGraph mainGraph,
       DependencyGraph dependencySubgraph) {
-    var mainGraph = mainDependencyGraph.getGraph();
-    if (!(mainGraph instanceof AbstractBaseGraph)) {
-      return dependencySubgraph;
-    }
-    var clonedGraph = (Graph<Artifact, Dependency>) ((AbstractBaseGraph) mainGraph).clone();
+    var clonedGraph = mainGraph.clone();
     var toRemove = new HashSet<>(mainGraph.vertexSet());
-    toRemove.removeAll(dependencySubgraph.getGraph().vertexSet());
+    toRemove.removeAll(dependencySubgraph.vertexSet());
     toRemove.forEach(removedArtifact -> {
       var inArtifacts = clonedGraph.incomingEdgesOf(removedArtifact).stream()
           .map(clonedGraph::getEdgeSource)

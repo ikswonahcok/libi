@@ -1,0 +1,54 @@
+com.fasterxml.jackson.core:jackson-annotations
+
+com.fasterxml.jackson:jackson-bom
+\<--- org.springframework.boot:spring-boot-dependencies
+      \<--- org.springframework.boot:spring-boot-internal-dependencies
+            +<--- org.springframework.boot:spring-boot-antlib
+            +<--- org.springframework.boot:spring-boot-deployment-system-tests
+            +<--- org.springframework.boot:spring-boot-loader
+            |     \<--- org.springframework.boot:spring-boot-antlib
+            \<--- org.springframework.boot:spring-boot-loader-tools
+                  +<--- org.springframework.boot:spring-boot-antlib
+                  \<--- org.springframework.boot:spring-boot-deployment-system-tests
+
+com.google.protobuf:protobuf-bom
+\<--- org.springframework.boot:spring-boot-dependencies
+      \<--- org.springframework.boot:spring-boot-internal-dependencies
+            +<--- org.springframework.boot:spring-boot-antlib
+            +<--- org.springframework.boot:spring-boot-deployment-system-tests
+            +<--- org.springframework.boot:spring-boot-loader
+            |     \<--- org.springframework.boot:spring-boot-antlib
+            \<--- org.springframework.boot:spring-boot-loader-tools
+                  +<--- org.springframework.boot:spring-boot-antlib
+                  \<--- org.springframework.boot:spring-boot-deployment-system-tests
+
+net.java.dev.jna:jna
+
+org.apache.ant:ant
+\<--- org.springframework.boot:spring-boot-antlib
+
+org.apache.commons:commons-compress
++<--- org.springframework.boot:spring-boot-loader-tools
+|     +<--- org.springframework.boot:spring-boot-antlib
+|     \<--- org.springframework.boot:spring-boot-deployment-system-tests
+\<--- org.testcontainers:testcontainers
+      \<--- com.redis:testcontainers-redis
+            \<--- org.springframework.boot:spring-boot-deployment-system-tests
+
+org.slf4j:slf4j-api
++<--- ch.qos.logback:logback-classic
+|     +<--- org.springframework.boot:spring-boot-deployment-system-tests
+|     \<--- org.springframework.boot:spring-boot-loader-tools
+|           +<--- org.springframework.boot:spring-boot-antlib
+|           \<--- org.springframework.boot:spring-boot-deployment-system-tests
+\<--- org.testcontainers:testcontainers
+      \<--- com.redis:testcontainers-redis
+            \<--- org.springframework.boot:spring-boot-deployment-system-tests
+
+org.springframework:spring-core
++<--- org.springframework.boot:spring-boot-antlib
++<--- org.springframework.boot:spring-boot-loader
+|     \<--- org.springframework.boot:spring-boot-antlib
+\<--- org.springframework.boot:spring-boot-loader-tools
+      +<--- org.springframework.boot:spring-boot-antlib
+      \<--- org.springframework.boot:spring-boot-deployment-system-tests

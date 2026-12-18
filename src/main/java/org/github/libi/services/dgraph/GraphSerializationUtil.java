@@ -31,18 +31,18 @@ public class GraphSerializationUtil {
   private static final JSONImporter<Artifact, Dependency> JSON_IMPORTER = createJSONImporter();
 
   public static void serializeGraph(DependencyGraph dependencyGraph, Writer writer) {
-    JSON_EXPORTER.exportGraph(dependencyGraph.getGraph(), writer);
+    JSON_EXPORTER.exportGraph(dependencyGraph, writer);
   }
 
   public static DependencyGraph loadGraph(File file) {
     var graph = new DependencyGraph();
-    JSON_IMPORTER.importGraph(graph.getGraph(), file);
+    JSON_IMPORTER.importGraph(graph, file);
     return graph;
   }
 
   public static DependencyGraph loadGraph(InputStream is) {
     var graph = new DependencyGraph();
-    JSON_IMPORTER.importGraph(graph.getGraph(), is);
+    JSON_IMPORTER.importGraph(graph, is);
     return graph;
   }
 

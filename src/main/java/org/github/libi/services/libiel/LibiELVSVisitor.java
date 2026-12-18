@@ -45,7 +45,7 @@ public class LibiELVSVisitor extends LibiELBaseVisitor<VerticeSet> {
       var visitor = new LibiELVSVisitor(visitorCtx.createChild(fGraph));
       fGraph = fGraph.subgraph(new HashSet<>(visitor.visitVsAll(chCtx).getArtifacts()));
     }
-    return new VerticeSet(fGraph.getGraph().vertexSet());
+    return new VerticeSet(fGraph.vertexSet());
   }
 
   @Override
