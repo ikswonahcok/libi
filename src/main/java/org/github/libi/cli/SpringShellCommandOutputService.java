@@ -44,7 +44,9 @@ public class SpringShellCommandOutputService implements CommandOutputService {
 
   private void print(String text) {
     if (commandContext.isBound()) {
-      commandContext.get().outputWriter().println(text);
+      var writer = commandContext.get().outputWriter();
+      writer.println(text);
+      writer.flush();
     }
   }
 }

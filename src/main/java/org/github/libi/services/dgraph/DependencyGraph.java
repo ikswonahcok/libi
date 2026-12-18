@@ -8,42 +8,50 @@ package org.github.libi.services.dgraph;
 
 import lombok.Getter;
 import org.jgrapht.Graph;
+import org.jgrapht.graph.AbstractBaseGraph;
 import org.jgrapht.graph.AsSubgraph;
 import org.jgrapht.graph.DefaultDirectedGraph;
+import org.jgrapht.graph.GraphDelegator;
 
 import java.util.Optional;
 import java.util.Set;
 
 @Getter
-public class DependencyGraph {
-
-  private final Graph<Artifact, Dependency> graph;
+public class DependencyGraph extends GraphDelegator<Artifact, Dependency> implements Cloneable {
 
   public DependencyGraph(Graph<Artifact, Dependency> graph) {
-    this.graph = graph;
+    super(graph);
   }
 
   public DependencyGraph() {
-    this.graph = new DefaultDirectedGraph<>(Dependency.class);
+    this(new DefaultDirectedGraph<>(Dependency.class));
   }
 
   public void addArtifact(Artifact artifact) {
-    graph.addVertex(artifact);
+    addVertex(artifact);
   }
 
   public Dependency addDependency(Artifact source, Artifact target) {
-    graph.addVertex(source);
-    graph.addVertex(target);
-    graph.addEdge(source, target, new Dependency());
-    return graph.getEdge(source, target);
+    addVertex(source);
+    addVertex(target);
+    addEdge(source, target, new Dependency());
+    return getEdge(source, target);
   }
 
   public Optional<Dependency> getDependency(Artifact source, Artifact target) {
-    return Optional.ofNullable(graph.getEdge(source, target));
+    return Optional.ofNullable(getEdge(source, target));
   }
 
   public DependencyGraph subgraph(Set<Artifact> artifacts) {
-    var subgraph = new AsSubgraph<>(graph, artifacts);
+    var subgraph = new AsSubgraph<>(this.getDelegate(), artifacts);
     return new DependencyGraph(subgraph);
+  }
+
+  @Override
+  public DependencyGraph clone() {
+    if (getDelegate() instanceof AbstractBaseGraph abg) {
+      return new DependencyGraph((AbstractBaseGraph) abg.clone());
+    }
+    throw new UnsupportedOperationException("Can't clone graph");
   }
 }

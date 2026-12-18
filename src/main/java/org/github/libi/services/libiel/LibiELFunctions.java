@@ -23,14 +23,14 @@ public class LibiELFunctions implements LibiELComponent {
   public VerticeSet roots(LibiELVisitorCtx ctx) {
     return new VerticeSet(
         ctx.getVerticeSet().getArtifacts().stream()
-            .filter(a -> ctx.getGraph().getGraph().inDegreeOf(a) == 0)
+            .filter(a -> ctx.getGraph().inDegreeOf(a) == 0)
             .collect(Collectors.toSet()));
   }
 
   @LibiELFunction("find dependency graf roots (Artifact with no incoming dependencies)")
   public VerticeSet roots(LibiELVisitorCtx ctx, VerticeSet vs) {
     var artifacts = vs.getArtifacts();
-    var subgraph = new AsSubgraph<>(ctx.getGraph().getGraph(), new HashSet<>(artifacts));
+    var subgraph = new AsSubgraph<>(ctx.getGraph(), new HashSet<>(artifacts));
     return new VerticeSet(
         artifacts.stream()
             .filter(a -> subgraph.inDegreeOf(a) == 0)
@@ -41,14 +41,14 @@ public class LibiELFunctions implements LibiELComponent {
   public VerticeSet leaves(LibiELVisitorCtx ctx) {
     return new VerticeSet(
         ctx.getVerticeSet().getArtifacts().stream()
-            .filter(a -> ctx.getGraph().getGraph().outDegreeOf(a) == 0)
+            .filter(a -> ctx.getGraph().outDegreeOf(a) == 0)
             .collect(Collectors.toSet()));
   }
 
   @LibiELFunction("find dependency graf leaves (Artifact with no outgoing dependencies)")
   public VerticeSet leaves(LibiELVisitorCtx ctx, VerticeSet vs) {
     var artifacts = vs.getArtifacts();
-    var subgraph = new AsSubgraph<>(ctx.getGraph().getGraph(), new HashSet<>(artifacts));
+    var subgraph = new AsSubgraph<>(ctx.getGraph(), new HashSet<>(artifacts));
     return new VerticeSet(
         artifacts.stream()
             .filter(a -> subgraph.outDegreeOf(a) == 0)
@@ -59,14 +59,13 @@ public class LibiELFunctions implements LibiELComponent {
   public VerticeSet isolated(LibiELVisitorCtx ctx) {
     return new VerticeSet(
         ctx.getVerticeSet().getArtifacts().stream()
-            .filter(a -> ctx.getGraph().getGraph().degreeOf(a) == 0)
+            .filter(a -> ctx.getGraph().degreeOf(a) == 0)
             .collect(Collectors.toSet()));
   }
 
   @LibiELFunction("find dependency graf cycles")
   public VerticeSet cycles(LibiELVisitorCtx ctx) {
-    var subgraph = new AsSubgraph<>(
-        ctx.getGraph().getGraph());
+    var subgraph = new AsSubgraph<>(ctx.getGraph());
     var cArtifacts = subgraph.vertexSet().stream()
         .filter(a ->
             subgraph.outDegreeOf(a) == 0 || subgraph.inDegreeOf(a) == 0)

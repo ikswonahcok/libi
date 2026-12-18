@@ -1,0 +1,41 @@
+com.fasterxml.jackson.core:jackson-annotations
+
+net.java.dev.jna:jna
+
+org.springframework.boot:spring-boot-antlib
++---> org.apache.ant:ant
++---> org.springframework.boot:spring-boot-internal-dependencies
+|     \---> org.springframework.boot:spring-boot-dependencies
+|           +---> com.fasterxml.jackson:jackson-bom
+|           \---> com.google.protobuf:protobuf-bom
++---> org.springframework.boot:spring-boot-loader
+|     +---> org.springframework.boot:spring-boot-internal-dependencies
+|     |     \---> {COMPACTED}
+|     \---> org.springframework:spring-core
++---> org.springframework.boot:spring-boot-loader-tools
+|     +---> ch.qos.logback:logback-classic
+|     |     \---> org.slf4j:slf4j-api
+|     +---> org.apache.commons:commons-compress
+|     +---> org.springframework.boot:spring-boot-internal-dependencies
+|     |     \---> {COMPACTED}
+|     \---> org.springframework:spring-core
+\---> org.springframework:spring-core
+
+org.springframework.boot:spring-boot-deployment-system-tests
++---> ch.qos.logback:logback-classic
+|     \---> org.slf4j:slf4j-api
++---> com.redis:testcontainers-redis
+|     \---> org.testcontainers:testcontainers
+|           +---> org.apache.commons:commons-compress
+|           \---> org.slf4j:slf4j-api
++---> org.springframework.boot:spring-boot-internal-dependencies
+|     \---> org.springframework.boot:spring-boot-dependencies
+|           +---> com.fasterxml.jackson:jackson-bom
+|           \---> com.google.protobuf:protobuf-bom
+\---> org.springframework.boot:spring-boot-loader-tools
+      +---> ch.qos.logback:logback-classic
+      |     \---> {COMPACTED}
+      +---> org.apache.commons:commons-compress
+      +---> org.springframework.boot:spring-boot-internal-dependencies
+      |     \---> {COMPACTED}
+      \---> org.springframework:spring-core

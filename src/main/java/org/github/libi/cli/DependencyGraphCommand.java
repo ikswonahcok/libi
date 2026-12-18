@@ -9,6 +9,7 @@ package org.github.libi.cli;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
+import org.github.libi.output.tree.TextTreeRenderer;
 import org.github.libi.services.dgraph.*;
 import org.github.libi.services.extapp.GraphVizService;
 import org.github.libi.services.extapp.ImageViewerService;
@@ -41,6 +42,7 @@ public class DependencyGraphCommand {
   private final ImageViewerService imageViewerService;
   private final GraphVizService graphVizService;
   private final SpringShellCommandOutputService springShellCommandOutputService;
+  private final TextTreeRenderer outputTextTreeRenderer;
   @Value("${spring.shell.interactive.enabled:true}")
   private final boolean interactiveMode;
 
@@ -61,7 +63,7 @@ public class DependencyGraphCommand {
       dependencyGraphService.loadGraph(new File("graphs/" + graph + ".json"));
       if (interactiveMode) {
         ctx.outputWriter().printf(
-            "Loaded graph with %d artifacts.\n", dependencyGraphService.getWorkingGraph().getGraph()
+            "Loaded graph with %d artifacts.\n", dependencyGraphService.getWorkingGraph()
                 .vertexSet()
                 .size());
       }
@@ -123,12 +125,12 @@ public class DependencyGraphCommand {
       CommandContext ctx) {
     var vs = libiELService.filter(expr);
     Graph<Artifact, Dependency> subgraph = new AsSubgraph<>(
-        dependencyGraphService.getWorkingGraph().getGraph(), new HashSet<>(vs.getArtifacts()));
+        dependencyGraphService.getWorkingGraph(), new HashSet<>(vs.getArtifacts()));
     ctx.outputWriter().printf("Created diagram with %d artifacts\n", subgraph.vertexSet().size());
     var colorMap = colorService.getColorForVertices(new DependencyGraph(subgraph));
     if (transitive) {
       subgraph = DependencyGraphOps.findTransitiveDependencies(
-          dependencyGraphService.getWorkingGraph(), new DependencyGraph(subgraph)).getGraph();
+          dependencyGraphService.getWorkingGraph(), new DependencyGraph(subgraph));
     }
     dependencyGraphService.dotExport(subgraph, new File("diagrams/" + name), colorMap);
     if (show) {
@@ -155,13 +157,28 @@ public class DependencyGraphCommand {
         .forEach(ctx.outputWriter()::println);
   }
 
+  @Command("Display artifact tree")
+  public void tree(
+      @Argument(index = 0, description = "expression selecting artifacts") String expr,
+      @Option boolean transitive,
+      @Option boolean compacted,
+      @Option boolean reversed,
+      CommandContext ctx) {
+    var vs = libiELService.filter(expr);
+    outputTextTreeRenderer.renderTree(ctx.outputWriter(), dependencyGraphService.getWorkingGraph(), vs, TextTreeRenderer.Settings.builder()
+        .compacted(compacted)
+        .reversed(reversed)
+        .transitive(transitive)
+        .build());
+  }
+
   @Command("Save filtered graph")
   public void save(
       @Argument(index = 0, description = "expression selecting artifacts") String expr,
       @Argument(index = 1, description = "name of the graph") String graph, CommandContext ctx) {
     var vs = libiELService.filter(expr);
     Graph<Artifact, Dependency> subgraph = new AsSubgraph<>(
-        dependencyGraphService.getWorkingGraph().getGraph(), new HashSet<>(vs.getArtifacts()));
+        dependencyGraphService.getWorkingGraph(), new HashSet<>(vs.getArtifacts()));
     dependencyGraphService.saveGraph(new DependencyGraph(subgraph), new File("graphs/" + graph + ".json"));
   }
 
@@ -181,7 +198,7 @@ public class DependencyGraphCommand {
       @Argument(index = 0, description = "expression selecting artifacts") String expr, CommandContext ctx) {
     var vs = libiELService.filter(expr);
     var subgraph = new AsSubgraph<>(
-        dependencyGraphService.getWorkingGraph().getGraph(), new HashSet<>(vs.getArtifacts()));
+        dependencyGraphService.getWorkingGraph(), new HashSet<>(vs.getArtifacts()));
     var cArtifacts = new TreeSet<>(Comparator.comparing(Artifact::getId));
     subgraph.vertexSet().stream().filter(a -> subgraph.outDegreeOf(a) == 0)
         .forEach(cArtifacts::add);

@@ -97,7 +97,7 @@ public class DependencyGraphService {
     } catch (IOException e) {
       throw new RuntimeException(e);
     }
-    dotExport(workingGraph.get().getGraph(), file);
+    dotExport(workingGraph.get(), file);
   }
 
   public void dotExport(Graph<Artifact, Dependency> graph, File file) {

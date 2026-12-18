@@ -24,7 +24,7 @@ public class DependencyFlow {
   private final Graph<Artifact, Dependency> graph;
 
   public DependencyFlow(DependencyGraph graph) {
-    this.graph = graph.getGraph();
+    this.graph = graph;
   }
 
   public Set<Artifact> flowOutgoing(Collection<Artifact> artifacts, Predicate<Artifact> stopCondition) {
