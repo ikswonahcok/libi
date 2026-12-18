@@ -97,6 +97,26 @@ example
 tsort "."
 ```
 
+### `tree`
+
+Filters the dependency graph based on the provided expression and displays it as an ASCII tree, similar to Gradle's dependency output.
+
+example
+
+```
+tree re'libi'-->re'org.antlr:antlr-runtime' --compacted
+
+org.github.libi:libi
++---> org.antlr:antlr4
+|     +---> org.antlr:ST4
+|     |     \---> org.antlr:antlr-runtime
+|     \---> org.antlr:antlr-runtime
+\---> org.springframework.shell:spring-shell-jline
+      \---> org.antlr:ST4
+            \---> {COMPACTED}
+
+```
+
 ### `diagram`
 
 It is the key command in libi. It generates diagram for selected artifacts.

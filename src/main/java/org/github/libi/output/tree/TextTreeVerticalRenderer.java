@@ -34,7 +34,7 @@ public class TextTreeVerticalRenderer implements TextTreeRenderer {
     var context = new RenderContext(
         writer, Collections.emptyList(), null, subgraph, new HashSet<>(), settings);
     var roots = getRoots(context, artifacts);
-    toPathItems(context, null, roots).stream()
+    toPathItems(context, null, roots)
         .forEach(r -> renderArtifact(new RenderContext(
             writer, Collections.emptyList(), r, subgraph, new HashSet<>(), settings)));
   }
