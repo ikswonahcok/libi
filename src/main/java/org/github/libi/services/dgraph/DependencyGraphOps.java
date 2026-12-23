@@ -8,9 +8,12 @@ package org.github.libi.services.dgraph;
 
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
+import org.github.libi.services.libiel.VerticeSet;
 
 import java.util.HashSet;
+import java.util.function.Predicate;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class DependencyGraphOps {
@@ -33,6 +36,41 @@ public class DependencyGraphOps {
     });
 
     return new DependencyGraph(clonedGraph);
+  }
+
+  public static VerticeSet findArtifactsInCycles(DependencyGraph graph) {
+    var operatingGraph = graph.clone();
+
+    var verticesToRemove = operatingGraph.vertexSet().stream()
+        .filter(a -> operatingGraph.outDegreeOf(a) == 0 || operatingGraph.inDegreeOf(a) == 0)
+        .collect(Collectors.toCollection(HashSet::new));
+
+    while (!verticesToRemove.isEmpty()) {
+      var vertexToRemove = verticesToRemove.iterator().next();
+      var neighbours = operatingGraph.edgesOf(vertexToRemove).stream()
+          .flatMap(d -> Stream.of(operatingGraph.getEdgeSource(d), operatingGraph.getEdgeTarget(d)))
+          .filter(Predicate.not(vertexToRemove::equals))
+          .collect(Collectors.toSet());
+      operatingGraph.removeVertex(vertexToRemove);
+      verticesToRemove.remove(vertexToRemove);
+      neighbours.stream()
+          .filter(v -> isTerminalVertex(operatingGraph, v))
+          .forEach(verticesToRemove::add);
+    }
+
+    return new VerticeSet(operatingGraph.vertexSet());
+  }
+
+  public static boolean isLeaf(DependencyGraph graph, Artifact vertex) {
+    return graph.outDegreeOf(vertex) == 0;
+  }
+
+  public static boolean isRoot(DependencyGraph graph, Artifact vertex) {
+    return graph.inDegreeOf(vertex) == 0;
+  }
+
+  public static boolean isTerminalVertex(DependencyGraph graph, Artifact vertex) {
+    return isLeaf(graph, vertex) || isRoot(graph, vertex);
   }
 
   private static void addOrUpdateDependency(DependencyGraph graph, Artifact from, Artifact removed, Artifact to) {

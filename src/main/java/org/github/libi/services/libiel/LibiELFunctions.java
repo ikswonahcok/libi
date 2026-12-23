@@ -7,13 +7,13 @@
 package org.github.libi.services.libiel;
 
 import org.github.libi.services.dgraph.Artifact;
+import org.github.libi.services.dgraph.DependencyGraphOps;
 import org.jgrapht.graph.AsSubgraph;
 import org.springframework.stereotype.Component;
 
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.Optional;
-import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
 @Component
@@ -65,24 +65,7 @@ public class LibiELFunctions implements LibiELComponent {
 
   @LibiELFunction("find dependency graf cycles")
   public VerticeSet cycles(LibiELVisitorCtx ctx) {
-    var subgraph = new AsSubgraph<>(ctx.getGraph());
-    var cArtifacts = subgraph.vertexSet().stream()
-        .filter(a ->
-            subgraph.outDegreeOf(a) == 0 || subgraph.inDegreeOf(a) == 0)
-        .collect(Collectors.toCollection(HashSet::new));
-    while (!cArtifacts.isEmpty()) {
-      var cArtifact = cArtifacts.iterator().next();
-      var nb = subgraph.edgesOf(cArtifact).stream()
-          .map(subgraph::getEdgeSource)
-          .filter(Predicate.not(cArtifact::equals))
-          .collect(Collectors.toSet());
-      subgraph.removeVertex(cArtifact);
-      cArtifacts.remove(cArtifact);
-      nb.stream()
-          .filter(a -> subgraph.outDegreeOf(a) == 0 || subgraph.inDegreeOf(a) == 0)
-          .forEach(cArtifacts::add);
-    }
-    return new VerticeSet(subgraph.vertexSet());
+    return DependencyGraphOps.findArtifactsInCycles(ctx.getGraph());
   }
 
   @LibiELFunction("get compile dependency")

@@ -1,0 +1,8 @@
+[
+  cycle:artifact-1,
+  cycle:artifact-2,
+  cycle:artifact-3,
+  sub-cycle:artifact-1,
+  sub-cycle:artifact-2,
+  sub-cycle:artifact-3
+]
