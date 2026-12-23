@@ -1,0 +1,18 @@
+root:artifact-1
++---> branch:artifact-1
+|     \---> branch:artifact-2
+|           \---> sub-cycle:artifact-1
+|                 \---> sub-cycle:artifact-2
+|                       +---> branch:artifact-3
+|                       \---> sub-cycle:artifact-3
+|                                   \---> {CYCLE} sub-cycle:artifact-1
+\---> sub-cycle:artifact-2
+      \---> {COMPACTED}
+
+root:artifact-2
+\---> branch:artifact-4
+
+WARNING: Not all artifacts are reachable from the roots due to cycles, 3 artifacts were omitted:
+cycle:artifact-1
+cycle:artifact-2
+cycle:artifact-3

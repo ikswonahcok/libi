@@ -34,9 +34,32 @@ public class TextTreeVerticalRenderer implements TextTreeRenderer {
     var context = new RenderContext(
         writer, Collections.emptyList(), null, subgraph, new HashSet<>(), settings);
     var roots = getRoots(context, artifacts);
-    toPathItems(context, null, roots)
-        .forEach(r -> renderArtifact(new RenderContext(
-            writer, Collections.emptyList(), r, subgraph, new HashSet<>(), settings)));
+    var allRenderedArtifacts = new HashSet<Artifact>();
+    toPathItems(context, null, roots).forEach(r -> renderSingleTree(context, r, allRenderedArtifacts));
+    printOmittedArtifactsWarningIfNeeded(context, allRenderedArtifacts, vs);
+  }
+
+  private void renderSingleTree(RenderContext mainContext, TreePathItem root, Set<Artifact> allRenderedArtifacts) {
+    var treeContext = new RenderContext(
+        mainContext.writer(), Collections.emptyList(), root, mainContext.graph(), new HashSet<>(),
+        mainContext.settings());
+    renderArtifact(treeContext);
+    allRenderedArtifacts.addAll(treeContext.visited());
+  }
+
+  private void printOmittedArtifactsWarningIfNeeded(RenderContext context, Set<Artifact> allRenderedArtifacts,
+                                                    VerticeSet vs) {
+    var omittedCount = vs.getArtifacts().size() - allRenderedArtifacts.size();
+    if (omittedCount != 0) {
+      context.writer().println(
+          "\nWARNING: Not all artifacts are reachable from the roots due to cycles, %d artifacts were omitted:"
+              .formatted(omittedCount));
+      vs.getArtifacts().stream()
+          .filter(Predicate.not(allRenderedArtifacts::contains))
+          .map(Artifact::getId)
+          .sorted()
+          .forEach(context.writer()::println);
+    }
   }
 
   private List<Artifact> getRoots(RenderContext context, Collection<Artifact> artifacts) {
@@ -61,7 +84,7 @@ public class TextTreeVerticalRenderer implements TextTreeRenderer {
         .map(TreePathItem::artifact)
         .anyMatch(context.currentTreePathItem().artifact()::equals)) {
       printTreeStructure(context.childContext(newTreePath, null));
-      context.writer().println("{CYCLE}");
+      context.writer().println("{CYCLE} " + context.currentTreePathItem().artifact().getId());
     } else {
       printTreeStructure(context);
       context.writer().println(context.currentTreePathItem().artifact().getId());

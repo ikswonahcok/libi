@@ -3,7 +3,7 @@ com.fasterxml.jackson.core:jackson-annotations
 \<~1~ org.testcontainers:testcontainers
       +<--- com.redis:testcontainers-redis
       |     \<--- org.springframework.boot:spring-boot-deployment-system-tests
-      \<~2~ org.springframework.boot:spring-boot-deployment-system-tests
+      \<~1~ org.springframework.boot:spring-boot-deployment-system-tests
 
 com.fasterxml.jackson:jackson-bom
 +<--- org.springframework.boot:spring-boot-dependencies
@@ -33,7 +33,7 @@ net.java.dev.jna:jna
 \<~1~ org.testcontainers:testcontainers
       +<--- com.redis:testcontainers-redis
       |     \<--- org.springframework.boot:spring-boot-deployment-system-tests
-      \<~2~ org.springframework.boot:spring-boot-deployment-system-tests
+      \<~1~ org.springframework.boot:spring-boot-deployment-system-tests
 
 org.apache.ant:ant
 \<--- org.springframework.boot:spring-boot-antlib
@@ -46,7 +46,7 @@ org.apache.commons:commons-compress
 \<--- org.testcontainers:testcontainers
       +<--- com.redis:testcontainers-redis
       |     \<--- org.springframework.boot:spring-boot-deployment-system-tests
-      \<~2~ org.springframework.boot:spring-boot-deployment-system-tests
+      \<~1~ org.springframework.boot:spring-boot-deployment-system-tests
 
 org.slf4j:slf4j-api
 +<--- ch.qos.logback:logback-classic
@@ -58,7 +58,7 @@ org.slf4j:slf4j-api
 \<--- org.testcontainers:testcontainers
       +<--- com.redis:testcontainers-redis
       |     \<--- org.springframework.boot:spring-boot-deployment-system-tests
-      \<~2~ org.springframework.boot:spring-boot-deployment-system-tests
+      \<~1~ org.springframework.boot:spring-boot-deployment-system-tests
 
 org.springframework:spring-core
 +<--- org.springframework.boot:spring-boot-antlib

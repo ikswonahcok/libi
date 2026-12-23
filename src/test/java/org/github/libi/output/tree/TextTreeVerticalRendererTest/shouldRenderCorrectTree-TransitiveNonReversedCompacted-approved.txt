@@ -43,5 +43,5 @@ org.springframework.boot:spring-boot-deployment-system-tests
 |     |     \---> {COMPACTED}
 |     \---> org.springframework:spring-core
 +~1~> org.springframework:spring-core
-\~2~> org.testcontainers:testcontainers
+\~1~> org.testcontainers:testcontainers
       \---> {COMPACTED}
