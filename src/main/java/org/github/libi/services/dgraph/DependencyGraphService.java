@@ -162,6 +162,6 @@ public class DependencyGraphService {
     commandOutputService.printInfo("Processing gradle project in directory %s".formatted(dir.getPath()));
     var projects = getProjects(dir);
     var project2Artifact = new HashMap<>(getArtifacts(projects));
-    scanDependencies(getProjects(dir), graph, project2Artifact);
+    scanDependencies(projects, graph, project2Artifact);
   }
 }
