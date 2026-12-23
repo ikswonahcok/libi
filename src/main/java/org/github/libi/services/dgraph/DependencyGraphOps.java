@@ -16,7 +16,7 @@ import java.util.stream.Collectors;
 public class DependencyGraphOps {
 
   public static DependencyGraph findTransitiveDependencies(DependencyGraph mainGraph,
-      DependencyGraph dependencySubgraph) {
+                                                           DependencyGraph dependencySubgraph) {
     var clonedGraph = mainGraph.clone();
     var toRemove = new HashSet<>(mainGraph.vertexSet());
     toRemove.removeAll(dependencySubgraph.vertexSet());
@@ -27,19 +27,33 @@ public class DependencyGraphOps {
       var outArtifacts = clonedGraph.outgoingEdgesOf(removedArtifact).stream()
           .map(clonedGraph::getEdgeTarget)
           .collect(Collectors.toSet());
-      inArtifacts.forEach(inArtifact -> outArtifacts.forEach(outArtifact -> {
-        if (clonedGraph.getEdge(inArtifact, outArtifact) == null) {
-          var depIn = clonedGraph.getEdge(inArtifact, removedArtifact);
-          var depOut = clonedGraph.getEdge(removedArtifact, outArtifact);
-          var transitiveDep = new Dependency();
-          transitiveDep.setTransitive(true);
-          transitiveDep.setDist(1 + depIn.getDist() + depOut.getDist());
-          clonedGraph.addEdge(inArtifact, outArtifact, transitiveDep);
-        }
-      }));
+      inArtifacts.forEach(inArtifact -> outArtifacts.forEach(
+          outArtifact -> addOrUpdateDependency(clonedGraph, inArtifact, removedArtifact, outArtifact)));
       clonedGraph.removeVertex(removedArtifact);
     });
 
     return new DependencyGraph(clonedGraph);
+  }
+
+  private static void addOrUpdateDependency(DependencyGraph graph, Artifact from, Artifact removed, Artifact to) {
+    var depIn = graph.getEdge(from, removed);
+    var depOut = graph.getEdge(removed, to);
+    var existingDependency = graph.getEdge(from, to);
+    var transitiveDep = createTransitiveDependency(depIn, depOut);
+    if (existingDependency == null) {
+      // add new transitive dependency when no one exists
+      graph.addEdge(from, to, transitiveDep);
+    } else if (existingDependency.getDist() > transitiveDep.getDist()) {
+      // replace existing transitive dependency if the new one is shorter
+      graph.removeEdge(from, to);
+      graph.addEdge(from, to, transitiveDep);
+    }
+  }
+
+  private static Dependency createTransitiveDependency(Dependency in, Dependency out) {
+    var transitive = new Dependency();
+    transitive.setTransitive(true);
+    transitive.setDist(1 + in.getDist() + out.getDist());
+    return transitive;
   }
 }
