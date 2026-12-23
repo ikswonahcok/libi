@@ -52,6 +52,9 @@ public class ProcessService {
   }
 
   private Process startProcess(List<String> commands, File dir) throws IOException {
-    return new ProcessBuilder(commands).directory(dir).start();
+    return new ProcessBuilder(commands)
+        .redirectErrorStream(true)
+        .directory(dir)
+        .start();
   }
 }

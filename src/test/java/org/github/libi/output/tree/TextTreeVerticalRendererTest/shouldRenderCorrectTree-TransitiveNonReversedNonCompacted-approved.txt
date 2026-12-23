@@ -49,7 +49,7 @@ org.springframework.boot:spring-boot-deployment-system-tests
 |     |           \---> com.google.protobuf:protobuf-bom
 |     \---> org.springframework:spring-core
 +~1~> org.springframework:spring-core
-\~2~> org.testcontainers:testcontainers
+\~1~> org.testcontainers:testcontainers
       +~1~> com.fasterxml.jackson.core:jackson-annotations
       +~1~> net.java.dev.jna:jna
       +---> org.apache.commons:commons-compress

@@ -10,6 +10,7 @@ plugins {
     id 'java'
     id 'antlr'
     id 'org.approvej' version '1.5.2'
+    id 'jacoco'
 }
 
 configurations {
@@ -73,4 +74,12 @@ bootJar {
                 'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ"),
                 'Enable-Native-Access': 'ALL-UNNAMED')
     }
+}
+
+test {
+    finalizedBy jacocoTestReport
+}
+
+jacocoTestReport {
+    dependsOn test
 }
