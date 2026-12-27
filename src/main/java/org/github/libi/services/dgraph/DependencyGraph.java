@@ -8,10 +8,11 @@ package org.github.libi.services.dgraph;
 
 import lombok.Getter;
 import org.jgrapht.Graph;
-import org.jgrapht.graph.AbstractBaseGraph;
+import org.jgrapht.Graphs;
 import org.jgrapht.graph.AsSubgraph;
 import org.jgrapht.graph.DefaultDirectedGraph;
 import org.jgrapht.graph.GraphDelegator;
+import org.jgrapht.graph.builder.GraphTypeBuilder;
 
 import java.util.Optional;
 import java.util.Set;
@@ -49,9 +50,11 @@ public class DependencyGraph extends GraphDelegator<Artifact, Dependency> implem
 
   @Override
   public DependencyGraph clone() {
-    if (getDelegate() instanceof AbstractBaseGraph abg) {
-      return new DependencyGraph((AbstractBaseGraph) abg.clone());
-    }
-    throw new UnsupportedOperationException("Can't clone graph");
+    var graphCopy = GraphTypeBuilder
+        .forGraph(getDelegate())
+        .buildGraph();
+
+    Graphs.addGraph(graphCopy, getDelegate());
+    return new DependencyGraph(graphCopy);
   }
 }

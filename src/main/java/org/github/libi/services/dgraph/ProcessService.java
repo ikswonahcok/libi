@@ -9,6 +9,7 @@ package org.github.libi.services.dgraph;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.exception.UncheckedInterruptedException;
+import org.github.libi.exception.GradleCommandException;
 import org.github.libi.services.extapp.ExtAppConfigProperties;
 import org.springframework.stereotype.Service;
 
@@ -41,6 +42,8 @@ public class ProcessService {
           var exitCode = process.waitFor();
           if (exitCode != 0) {
             log.error("Command {} executed in folder {} returned error code {}", commands, dir, exitCode);
+            throw new GradleCommandException("Gradle command %s, executed in directory %s exited with error code %d"
+                .formatted(String.join(" ", commands), dir.getPath(), exitCode));
           }
         } catch (InterruptedException e) {
           throw new UncheckedInterruptedException(e);
