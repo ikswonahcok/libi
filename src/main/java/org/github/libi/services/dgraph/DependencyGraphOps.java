@@ -8,12 +8,13 @@ package org.github.libi.services.dgraph;
 
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
+import org.github.libi.services.dgraph.algorithm.StronglyConnectedComponentUtil;
 import org.github.libi.services.libiel.VerticeSet;
 
+import java.util.Collection;
 import java.util.HashSet;
-import java.util.function.Predicate;
+import java.util.List;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class DependencyGraphOps {
@@ -38,27 +39,18 @@ public class DependencyGraphOps {
     return new DependencyGraph(clonedGraph);
   }
 
+  public static List<VerticeSet> findCycleGroups(DependencyGraph graph) {
+    return StronglyConnectedComponentUtil.findStronglyConnectedComponents(graph).stream()
+        .filter(s -> s.size() > 1)
+        .map(VerticeSet::new)
+        .toList();
+  }
+
   public static VerticeSet findArtifactsInCycles(DependencyGraph graph) {
-    var operatingGraph = graph.clone();
-
-    var verticesToRemove = operatingGraph.vertexSet().stream()
-        .filter(a -> operatingGraph.outDegreeOf(a) == 0 || operatingGraph.inDegreeOf(a) == 0)
-        .collect(Collectors.toCollection(HashSet::new));
-
-    while (!verticesToRemove.isEmpty()) {
-      var vertexToRemove = verticesToRemove.iterator().next();
-      var neighbours = operatingGraph.edgesOf(vertexToRemove).stream()
-          .flatMap(d -> Stream.of(operatingGraph.getEdgeSource(d), operatingGraph.getEdgeTarget(d)))
-          .filter(Predicate.not(vertexToRemove::equals))
-          .collect(Collectors.toSet());
-      operatingGraph.removeVertex(vertexToRemove);
-      verticesToRemove.remove(vertexToRemove);
-      neighbours.stream()
-          .filter(v -> isTerminalVertex(operatingGraph, v))
-          .forEach(verticesToRemove::add);
-    }
-
-    return new VerticeSet(operatingGraph.vertexSet());
+    return new VerticeSet(StronglyConnectedComponentUtil.findStronglyConnectedComponents(graph).stream()
+        .filter(s -> s.size() > 1)
+        .flatMap(Collection::stream)
+        .toList());
   }
 
   public static boolean isLeaf(DependencyGraph graph, Artifact vertex) {

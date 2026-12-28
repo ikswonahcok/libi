@@ -82,4 +82,34 @@ public class TestGraphs {
 
     return graph;
   }
+
+  public static @NonNull DependencyGraph graphWithConnectedCycles() {
+    DependencyGraph graph = new DependencyGraph();
+    var cycle1Artifact1 = new Artifact("cycle1:artifact-1");
+    var cycle1Artifact2 = new Artifact("cycle1:artifact-2");
+    var cycle1Artifact3 = new Artifact("cycle1:artifact-3");
+    var cycle2Artifact1 = new Artifact("cycle2:artifact-1");
+    var cycle2Artifact2 = new Artifact("cycle2:artifact-2");
+    var cycle2Artifact3 = new Artifact("cycle2:artifact-3");
+    var connectionArtifact1 = new Artifact("connection:artifact-1");
+    graph.addArtifact(cycle1Artifact1);
+    graph.addArtifact(cycle1Artifact2);
+    graph.addArtifact(cycle1Artifact3);
+    graph.addArtifact(cycle2Artifact1);
+    graph.addArtifact(cycle2Artifact2);
+    graph.addArtifact(cycle2Artifact3);
+    graph.addArtifact(connectionArtifact1);
+
+    graph.addEdge(cycle1Artifact1, cycle1Artifact2);
+    graph.addEdge(cycle1Artifact2, cycle1Artifact3);
+    graph.addEdge(cycle1Artifact3, cycle1Artifact1);
+
+    graph.addEdge(cycle2Artifact1, cycle2Artifact2);
+    graph.addEdge(cycle2Artifact2, cycle2Artifact3);
+    graph.addEdge(cycle2Artifact3, cycle2Artifact1);
+    graph.addEdge(cycle1Artifact1, connectionArtifact1);
+    graph.addEdge(connectionArtifact1, cycle2Artifact1);
+
+    return graph;
+  }
 }
