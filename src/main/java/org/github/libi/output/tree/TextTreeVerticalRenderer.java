@@ -6,11 +6,11 @@
 
 package org.github.libi.output.tree;
 
-import org.github.libi.services.dgraph.Artifact;
-import org.github.libi.services.dgraph.Dependency;
-import org.github.libi.services.dgraph.DependencyGraph;
-import org.github.libi.services.dgraph.DependencyGraphOps;
-import org.github.libi.services.libiel.VerticeSet;
+import org.github.libi.dgraph.model.Artifact;
+import org.github.libi.dgraph.model.Dependency;
+import org.github.libi.dgraph.model.DependencyGraph;
+import org.github.libi.dgraph.model.VertexSet;
+import org.github.libi.dgraph.operation.DependencyGraphOperations;
 import org.jgrapht.Graph;
 import org.jgrapht.graph.AsSubgraph;
 import org.springframework.stereotype.Component;
@@ -28,7 +28,7 @@ import static java.util.Comparator.comparing;
 public class TextTreeVerticalRenderer implements TextTreeRenderer {
 
   @Override
-  public void renderTree(PrintWriter writer, DependencyGraph graph, VerticeSet vs, Settings settings) {
+  public void renderTree(PrintWriter writer, DependencyGraph graph, VertexSet vs, Settings settings) {
     var artifacts = vs.getArtifacts();
     var subgraph = createSubgraph(graph, vs, settings);
     var context = new RenderContext(
@@ -48,7 +48,7 @@ public class TextTreeVerticalRenderer implements TextTreeRenderer {
   }
 
   private void printOmittedArtifactsWarningIfNeeded(RenderContext context, Set<Artifact> allRenderedArtifacts,
-                                                    VerticeSet vs) {
+                                                    VertexSet vs) {
     var omittedCount = vs.getArtifacts().size() - allRenderedArtifacts.size();
     if (omittedCount != 0) {
       context.writer().println(
@@ -69,10 +69,10 @@ public class TextTreeVerticalRenderer implements TextTreeRenderer {
         .toList();
   }
 
-  private Graph<Artifact, Dependency> createSubgraph(DependencyGraph graph, VerticeSet vs, Settings settings) {
+  private Graph<Artifact, Dependency> createSubgraph(DependencyGraph graph, VertexSet vs, Settings settings) {
     var subgraph = new AsSubgraph<>(graph, new HashSet<>(vs.getArtifacts()));
     if (settings.transitive()) {
-      return DependencyGraphOps.findTransitiveDependencies(graph, new DependencyGraph(subgraph));
+      return DependencyGraphOperations.findTransitiveDependencies(graph, new DependencyGraph(subgraph));
     } else {
       return subgraph;
     }

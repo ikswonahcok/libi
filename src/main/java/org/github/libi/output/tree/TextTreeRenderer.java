@@ -7,14 +7,14 @@
 package org.github.libi.output.tree;
 
 import lombok.Builder;
-import org.github.libi.services.dgraph.DependencyGraph;
-import org.github.libi.services.libiel.VerticeSet;
+import org.github.libi.dgraph.model.DependencyGraph;
+import org.github.libi.dgraph.model.VertexSet;
 
 import java.io.PrintWriter;
 
 public interface TextTreeRenderer {
 
-  void renderTree(PrintWriter writer, DependencyGraph graph, VerticeSet vs, Settings settings);
+  void renderTree(PrintWriter writer, DependencyGraph graph, VertexSet vs, Settings settings);
 
   @Builder
   record Settings(

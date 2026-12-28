@@ -7,10 +7,16 @@
 package org.github.libi.cli;
 
 import lombok.RequiredArgsConstructor;
-import org.github.libi.services.dgraph.*;
-import org.github.libi.services.extapp.GraphVizService;
-import org.github.libi.services.extapp.ImageViewerService;
-import org.github.libi.services.libiel.LibiELService;
+import org.github.libi.cli.service.ColorService;
+import org.github.libi.cli.service.DependencyGraphService;
+import org.github.libi.cli.service.GraphVizService;
+import org.github.libi.cli.service.ImageViewerService;
+import org.github.libi.dgraph.model.Artifact;
+import org.github.libi.dgraph.model.Dependency;
+import org.github.libi.dgraph.model.DependencyGraph;
+import org.github.libi.dgraph.operation.DependencyGraphOperations;
+import org.github.libi.libiel.service.LibiELService;
+import org.github.libi.output.dot.GraphDotSerializationUtil;
 import org.jgrapht.Graph;
 import org.jgrapht.graph.AsSubgraph;
 import org.springframework.shell.core.command.CommandContext;
@@ -62,16 +68,16 @@ public class GraphDiagramCommands {
       @Option(defaultValue = "100") int maxSize,
       @Option(description = "show dependency distance for missing transitive artifacts") boolean transitive,
       CommandContext ctx) {
-    var vs = libiELService.filter(expr);
+    var vs = libiELService.filter(dependencyGraphService.getWorkingGraph(), expr);
     Graph<Artifact, Dependency> subgraph = new AsSubgraph<>(
         dependencyGraphService.getWorkingGraph(), new HashSet<>(vs.getArtifacts()));
     ctx.outputWriter().printf("Created diagram with %d artifacts\n", subgraph.vertexSet().size());
     var colorMap = colorService.getColorForVertices(new DependencyGraph(subgraph));
     if (transitive) {
-      subgraph = DependencyGraphOps.findTransitiveDependencies(
+      subgraph = DependencyGraphOperations.findTransitiveDependencies(
           dependencyGraphService.getWorkingGraph(), new DependencyGraph(subgraph));
     }
-    dependencyGraphService.dotExport(subgraph, new File("diagrams/" + name), colorMap);
+    GraphDotSerializationUtil.dotExport(subgraph, new File("diagrams/" + name), colorMap);
     if (show) {
       if (subgraph.vertexSet().size() <= maxSize) {
         if (graphVizService.dotGenPng(new File("diagrams/" + name))) {

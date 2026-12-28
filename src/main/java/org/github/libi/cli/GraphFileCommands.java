@@ -7,11 +7,14 @@
 package org.github.libi.cli;
 
 import lombok.RequiredArgsConstructor;
-import org.github.libi.services.dgraph.Artifact;
-import org.github.libi.services.dgraph.Dependency;
-import org.github.libi.services.dgraph.DependencyGraph;
-import org.github.libi.services.dgraph.DependencyGraphService;
-import org.github.libi.services.libiel.LibiELService;
+import org.github.libi.cli.service.DependencyGraphService;
+import org.github.libi.cli.service.SpringShellCommandOutputService;
+import org.github.libi.dgraph.model.Artifact;
+import org.github.libi.dgraph.model.Dependency;
+import org.github.libi.dgraph.model.DependencyGraph;
+import org.github.libi.gradle.GradleService;
+import org.github.libi.libiel.service.LibiELService;
+import org.github.libi.output.json.GraphJsonSerializationUtil;
 import org.jgrapht.Graph;
 import org.jgrapht.graph.AsSubgraph;
 import org.springframework.beans.factory.annotation.Value;
@@ -28,6 +31,7 @@ import java.util.Set;
 @RequiredArgsConstructor
 public class GraphFileCommands {
   private final DependencyGraphService dependencyGraphService;
+  private final GradleService gradleService;
   private final LibiELService libiELService;
   private final SpringShellCommandOutputService springShellCommandOutputService;
   @Value("${spring.shell.interactive.enabled:true}")
@@ -38,8 +42,9 @@ public class GraphFileCommands {
       @Argument(index = 0, description = "list of directories to scan") Set<String> dirs,
       @Argument(index = 1, description = "name of the graph") String graph, CommandContext ctx) {
     springShellCommandOutputService.runWithCommandContext(ctx, () -> {
-      var dgraph = dependencyGraphService.buildDependencyGraphUsingGradlew(dirs);
-      dependencyGraphService.saveGraph(dgraph, new File("graphs/" + graph + ".json"));
+      var dgraph = gradleService.buildDependencyGraphUsingGradlew(dirs);
+      dependencyGraphService.setWorkingGraph(dgraph);
+      GraphJsonSerializationUtil.saveGraph(dgraph, new File("graphs/" + graph + ".json"));
     });
   }
 
@@ -47,7 +52,8 @@ public class GraphFileCommands {
   public void load(
       @Argument(index = 0, description = "name of the graph") String graph, CommandContext ctx) {
     springShellCommandOutputService.runWithCommandContext(ctx, () -> {
-      dependencyGraphService.loadGraph(new File("graphs/" + graph + ".json"));
+      var dgraph = GraphJsonSerializationUtil.loadGraph(new File("graphs/" + graph + ".json"));
+      dependencyGraphService.setWorkingGraph(dgraph);
       if (interactiveMode) {
         ctx.outputWriter().printf(
             "Loaded graph with %d artifacts.\n", dependencyGraphService.getWorkingGraph()
@@ -61,9 +67,9 @@ public class GraphFileCommands {
   public void save(
       @Argument(index = 0, description = "expression selecting artifacts") String expr,
       @Argument(index = 1, description = "name of the graph") String graph, CommandContext ctx) {
-    var vs = libiELService.filter(expr);
+    var vs = libiELService.filter(dependencyGraphService.getWorkingGraph(), expr);
     Graph<Artifact, Dependency> subgraph = new AsSubgraph<>(
         dependencyGraphService.getWorkingGraph(), new HashSet<>(vs.getArtifacts()));
-    dependencyGraphService.saveGraph(new DependencyGraph(subgraph), new File("graphs/" + graph + ".json"));
+    GraphJsonSerializationUtil.saveGraph(new DependencyGraph(subgraph), new File("graphs/" + graph + ".json"));
   }
 }
