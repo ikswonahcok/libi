@@ -7,30 +7,51 @@
 package org.github.libi.services.dgraph;
 
 import org.approvej.approve.PathProviders;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
+
+import java.util.Comparator;
+import java.util.List;
+import java.util.stream.Stream;
 
 import static org.approvej.ApprovalBuilder.approve;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class DependencyGraphOpsTest {
 
-  @Test
-  void shouldFindCycles() {
-    var graph = TestGraphs.graphWithCycles();
+  @ParameterizedTest
+  @MethodSource("graphSource")
+  void shouldFindCycles(String name, DependencyGraph graph) {
     var artifactsInCycles = DependencyGraphOps.findArtifactsInCycles(graph).getArtifacts().stream()
         .map(Artifact::getId)
         .sorted().toList();
 
-
     approve(artifactsInCycles)
+        .named(name)
         .byFile(PathProviders.nextToTestInSubdirectory());
   }
 
-  @Test
-  void shouldFindNoCycles() {
-    var graph = TestGraphs.graphWithoutCycles();
-    var artifactsInCycles = DependencyGraphOps.findArtifactsInCycles(graph).getArtifacts();
+  @ParameterizedTest
+  @MethodSource("graphSource")
+  void shouldFindCycleGroups(String name, DependencyGraph graph) {
+    var artifactsInCycles = DependencyGraphOps.findCycleGroups(graph).stream()
+        .map(g -> g.getArtifacts().stream()
+            .map(Artifact::getId)
+            .sorted()
+            .toList())
+        .sorted(Comparator.comparing(List::getFirst))
+        .toList();
 
-    assertTrue(artifactsInCycles.isEmpty());
+
+    approve(artifactsInCycles)
+        .named(name)
+        .byFile(PathProviders.nextToTestInSubdirectory());
+  }
+
+  static Stream<Arguments> graphSource() {
+    return Stream.of(
+        Arguments.of("graphWithoutCycles", TestGraphs.graphWithoutCycles()),
+        Arguments.of("graphWithCycles", TestGraphs.graphWithCycles()),
+        Arguments.of("graphWithConnectedCycles", TestGraphs.graphWithConnectedCycles()));
   }
 }
