@@ -7,10 +7,10 @@
 package org.github.libi.output.tree;
 
 import org.approvej.approve.PathProviders;
-import org.github.libi.services.dgraph.DependencyGraph;
-import org.github.libi.services.dgraph.GraphSerializationUtil;
-import org.github.libi.services.dgraph.TestGraphs;
-import org.github.libi.services.libiel.VerticeSet;
+import org.github.libi.TestGraphs;
+import org.github.libi.dgraph.model.DependencyGraph;
+import org.github.libi.dgraph.model.VertexSet;
+import org.github.libi.output.json.GraphJsonSerializationUtil;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -25,7 +25,7 @@ import static org.approvej.ApprovalBuilder.approve;
 
 class TextTreeVerticalRendererTest {
 
-  DependencyGraph workingGraph = GraphSerializationUtil.loadGraph(
+  DependencyGraph workingGraph = GraphJsonSerializationUtil.loadGraph(
       TextTreeVerticalRendererTest.class.getClassLoader().getResourceAsStream("graphs/spring-boot-4-1-1.json"));
 
   TextTreeVerticalRenderer outputTextTreeVerticalRenderer = new TextTreeVerticalRenderer();
@@ -56,7 +56,7 @@ class TextTreeVerticalRendererTest {
             "com.google.protobuf:protobuf-bom"
         ).contains(v.getId()))
         .toList();
-    outputTextTreeVerticalRenderer.renderTree(printWriter, workingGraph, new VerticeSet(vertices),
+    outputTextTreeVerticalRenderer.renderTree(printWriter, workingGraph, new VertexSet(vertices),
         TextTreeRenderer.Settings.builder()
             .transitive(transitive)
             .reversed(reversed)
@@ -79,7 +79,7 @@ class TextTreeVerticalRendererTest {
     var stringWriter = new StringWriter();
     var printWriter = new PrintWriter(stringWriter);
 
-    outputTextTreeVerticalRenderer.renderTree(printWriter, graph, new VerticeSet(graph.vertexSet()),
+    outputTextTreeVerticalRenderer.renderTree(printWriter, graph, new VertexSet(graph.vertexSet()),
         TextTreeRenderer.Settings.builder()
             .transitive(transitive)
             .reversed(reversed)

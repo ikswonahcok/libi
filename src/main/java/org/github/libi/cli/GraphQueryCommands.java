@@ -7,10 +7,10 @@
 package org.github.libi.cli;
 
 import lombok.RequiredArgsConstructor;
+import org.github.libi.cli.service.DependencyGraphService;
+import org.github.libi.dgraph.model.Artifact;
+import org.github.libi.libiel.service.LibiELService;
 import org.github.libi.output.tree.TextTreeRenderer;
-import org.github.libi.services.dgraph.Artifact;
-import org.github.libi.services.dgraph.DependencyGraphService;
-import org.github.libi.services.libiel.LibiELService;
 import org.jgrapht.graph.AsSubgraph;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.shell.core.command.CommandContext;
@@ -37,7 +37,7 @@ public class GraphQueryCommands {
   @Command("List artifacts")
   public void list(
       @Argument(index = 0, description = "expression selecting artifacts") String expr, CommandContext ctx) {
-    var vs = libiELService.filter(expr);
+    var vs = libiELService.filter(dependencyGraphService.getWorkingGraph(), expr);
     if (interactiveMode) {
       ctx.outputWriter().printf("Found %d artifacts:\n", vs.getArtifacts().size());
     }
@@ -54,7 +54,7 @@ public class GraphQueryCommands {
       @Option(description = "skip the repeating tree branch") boolean compacted,
       @Option(description = "reverse the tree direction") boolean reversed,
       CommandContext ctx) {
-    var vs = libiELService.filter(expr);
+    var vs = libiELService.filter(dependencyGraphService.getWorkingGraph(), expr);
     outputTextTreeRenderer.renderTree(ctx.outputWriter(), dependencyGraphService.getWorkingGraph(), vs, TextTreeRenderer.Settings.builder()
         .compacted(compacted)
         .reversed(reversed)
@@ -65,7 +65,7 @@ public class GraphQueryCommands {
   @Command("Count artifacts")
   public void count(
       @Argument(index = 0, description = "expression selecting artifacts") String expr, CommandContext ctx) {
-    var vs = libiELService.filter(expr);
+    var vs = libiELService.filter(dependencyGraphService.getWorkingGraph(), expr);
     if (interactiveMode) {
       ctx.outputWriter().printf("Found %d artifacts\n", vs.getArtifacts().size());
     } else {
@@ -76,7 +76,7 @@ public class GraphQueryCommands {
   @Command("Topological sort")
   public void tsort(
       @Argument(index = 0, description = "expression selecting artifacts") String expr, CommandContext ctx) {
-    var vs = libiELService.filter(expr);
+    var vs = libiELService.filter(dependencyGraphService.getWorkingGraph(), expr);
     var subgraph = new AsSubgraph<>(
         dependencyGraphService.getWorkingGraph(), new HashSet<>(vs.getArtifacts()));
     var cArtifacts = new TreeSet<>(Comparator.comparing(Artifact::getId));

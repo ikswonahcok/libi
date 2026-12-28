@@ -7,7 +7,7 @@
 package org.github.libi.cli;
 
 import lombok.RequiredArgsConstructor;
-import org.github.libi.services.libiel.LibiELService;
+import org.github.libi.libiel.service.LibiELService;
 import org.springframework.shell.core.command.CommandContext;
 import org.springframework.shell.core.command.annotation.Argument;
 import org.springframework.shell.core.command.annotation.Command;
